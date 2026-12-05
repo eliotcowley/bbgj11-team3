@@ -36,7 +36,7 @@ func create_health_hearts() -> void:
 	for i in range(max_health):
 		var heart := TextureRect.new()
 		heart.texture = heart_texture
-		heart.custom_minimum_size = Vector2(32, 32)
+		heart.custom_minimum_size = Vector2(48, 48)
 		heart.expand_mode = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
 		heart.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		heart.name = "Heart%d" % i

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c2m2cc6hvo2or" path="res://scripts/game_controller.gd" id="1_vq0e2"]
 [ext_resource type="Texture2D" uid="uid://brac2358v6a54" path="res://images/heart.png" id="2_vc4nx"]
 [ext_resource type="Texture2D" uid="uid://cqeq7mm45du5k" path="res://images/heart_empty.png" id="3_empty"]
+[ext_resource type="FontFile" uid="uid://lqcljfn0sjib" path="res://fonts/Kenney Pixel.ttf" id="4_rc0pn"]
 
 [node name="GameController" type="Node2D" unique_id=1395448737]
 script = ExtResource("1_vq0e2")
@@ -22,11 +23,12 @@ theme_override_constants/separation = 5
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -200.0
+offset_left = -280.0
 offset_top = 10.0
 offset_right = -10.0
-offset_bottom = 40.0
-theme_override_font_sizes/font_size = 24
+offset_bottom = 58.0
+theme_override_fonts/font = ExtResource("4_rc0pn")
+theme_override_font_sizes/font_size = 48
 text = "Remaining: 0"
 horizontal_alignment = 2
 
@@ -34,10 +36,11 @@ horizontal_alignment = 2
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -200.0
-offset_top = 45.0
+offset_left = -280.0
+offset_top = 65.0
 offset_right = -10.0
-offset_bottom = 75.0
-theme_override_font_sizes/font_size = 24
+offset_bottom = 113.0
+theme_override_fonts/font = ExtResource("4_rc0pn")
+theme_override_font_sizes/font_size = 48
 text = "Caught: 0"
 horizontal_alignment = 2
