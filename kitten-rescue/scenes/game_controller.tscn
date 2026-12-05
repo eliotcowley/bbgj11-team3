@@ -1,16 +1,17 @@
 [gd_scene format=3 uid="uid://d17k2rcn34u50"]
 
 [ext_resource type="Script" uid="uid://c2m2cc6hvo2or" path="res://scripts/game_controller.gd" id="1_vq0e2"]
-[ext_resource type="Texture2D" uid="uid://c207lars1j8wk" path="res://images/square.png" id="2_heart"]
+[ext_resource type="Texture2D" uid="uid://brac2358v6a54" path="res://images/heart.png" id="2_vc4nx"]
+[ext_resource type="Texture2D" uid="uid://cqeq7mm45du5k" path="res://images/heart_empty.png" id="3_empty"]
 
 [node name="GameController" type="Node2D" unique_id=1395448737]
 script = ExtResource("1_vq0e2")
-heart_texture = ExtResource("2_heart")
+heart_texture = ExtResource("2_vc4nx")
+heart_empty_texture = ExtResource("3_empty")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2000000000]
 
 [node name="HealthContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=2000000003]
-anchors_preset = 0
 offset_left = 10.0
 offset_top = 10.0
 offset_right = 10.0

@@ -5,6 +5,7 @@ extends Node2D
 @onready var health_container: HBoxContainer = $CanvasLayer/HealthContainer
 @export var spawner_path: NodePath = "../KittenSpawner"
 @export var heart_texture: Texture2D
+@export var heart_empty_texture: Texture2D
 @export var max_health: int = 3
 
 var kittens_remaining: int = 0
@@ -26,7 +27,7 @@ func _process(_delta: float) -> void:
 		get_tree().quit()
 
 func create_health_hearts() -> void:
-	if heart_texture == null:
+	if heart_texture == null or heart_empty_texture == null:
 		return
 
 	for child in health_container.get_children():
@@ -39,7 +40,7 @@ func create_health_hearts() -> void:
 		heart.expand_mode = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
 		heart.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		heart.name = "Heart%d" % i
-		heart.modulate = Color.RED
+		heart.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		health_container.add_child(heart)
 
 func update_health_display() -> void:
@@ -47,9 +48,9 @@ func update_health_display() -> void:
 	for i in range(hearts.size()):
 		var heart := hearts[i] as TextureRect
 		if i < current_health:
-			heart.modulate = Color.RED
+			heart.texture = heart_texture
 		else:
-			heart.modulate = Color(0.3, 0.3, 0.3, 0.5)
+			heart.texture = heart_empty_texture
 
 func take_damage(amount: int = 1) -> void:
 	current_health -= amount

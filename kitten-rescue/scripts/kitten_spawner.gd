@@ -18,8 +18,8 @@ signal kitten_spawned
 @export var debris_chance_increase: float = 0.02
 @export var min_spawn_interval_limit: float = 0.5
 
-@export var min_x_impulse: float = -500.0
-@export var max_x_impulse: float = 500.0
+@export var min_x_impulse: float = -200.0
+@export var max_x_impulse: float = 200.0
 @export var min_y_impulse: float = -500.0
 @export var max_y_impulse: float = -100.0
 

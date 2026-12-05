@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://dfjv61gj41o3q" path="res://scenes/building.tscn" id="1_2q6dc"]
 [ext_resource type="PackedScene" uid="uid://d17k2rcn34u50" path="res://scenes/game_controller.tscn" id="1_mx8sn"]
-[ext_resource type="PackedScene" uid="uid://oii2hlfadgy1" path="res://scenes/debris.tscn" id="3_ppgk2"]
 [ext_resource type="PackedScene" uid="uid://b46wv3l5hq7qy" path="res://scenes/ground.tscn" id="3_w8frs"]
 [ext_resource type="PackedScene" uid="uid://235mfo16p4jl" path="res://scenes/kitten_spawner.tscn" id="4_mx8sn"]
 
@@ -11,11 +10,10 @@
 [node name="GameController" parent="." unique_id=1395448737 instance=ExtResource("1_mx8sn")]
 
 [node name="KittenSpawner" parent="." unique_id=1229059093 instance=ExtResource("4_mx8sn")]
-debris_scene = ExtResource("3_ppgk2")
 building_path = NodePath("../Building")
 
 [node name="Building" parent="." unique_id=925925633 instance=ExtResource("1_2q6dc")]
-position = Vector2(576, 336)
+position = Vector2(270, 496)
 
 [node name="Ground" parent="." unique_id=399536076 instance=ExtResource("3_w8frs")]
-position = Vector2(571, 616)
+position = Vector2(270, 928)
