@@ -6,6 +6,7 @@ extends Node2D
 @onready var difficulty_label: Label = $CanvasLayer/DifficultyLabel
 @onready var game_state_label: Label = $CanvasLayer/GameStateLabel
 @export var spawner_path: NodePath = "../KittenSpawner"
+@export var player_path: NodePath = "../Player"
 @export var heart_texture: Texture2D
 @export var heart_empty_texture: Texture2D
 @export var max_health: int = 3
@@ -26,6 +27,10 @@ func _ready() -> void:
 		spawner.kitten_spawned.connect(_on_kitten_spawned)
 		spawner.spawning_started.connect(_on_spawning_started)
 		spawner.difficulty_increased.connect(_on_difficulty_increased)
+
+	var player = get_node_or_null(player_path)
+	if player != null:
+		player.kitten_caught.connect(_on_kitten_caught)
 
 	# Show READY at game start, will stay until spawning begins
 	game_state_label.text = "READY"
@@ -89,6 +94,10 @@ func _on_difficulty_increased() -> void:
 	difficulty_label.visible = true
 	await get_tree().create_timer(2.0).timeout
 	difficulty_label.visible = false
+
+func _on_kitten_caught() -> void:
+	kittens_caught += 1
+	update_caught_label()
 
 func update_remaining_label() -> void:
 	remaining_label.text = "Remaining: %d" % kittens_remaining

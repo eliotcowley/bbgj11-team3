@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://b46wv3l5hq7qy" path="res://scenes/ground.tscn" id="3_w8frs"]
 [ext_resource type="PackedScene" uid="uid://235mfo16p4jl" path="res://scenes/kitten_spawner.tscn" id="4_mx8sn"]
 
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="5_player"]
+
 [node name="Level" type="Node2D" unique_id=513490880]
 
 [node name="GameController" parent="." unique_id=1395448737 instance=ExtResource("1_mx8sn")]
@@ -17,3 +19,6 @@ position = Vector2(270, 512)
 
 [node name="Ground" parent="." unique_id=399536076 instance=ExtResource("3_w8frs")]
 position = Vector2(270, 928)
+
+[node name="Player" parent="." instance=ExtResource("5_player")]
+position = Vector2(270, 872)
