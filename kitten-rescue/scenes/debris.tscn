@@ -6,9 +6,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_s4vdx"]
 radius = 14.0
 
-[node name="Debris" type="RigidBody2D" unique_id=596402756]
-contact_monitor = true
-max_contacts_reported = 1
+[node name="Debris" type="Area2D" unique_id=596402756]
 script = ExtResource("1_debris")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=298329330]

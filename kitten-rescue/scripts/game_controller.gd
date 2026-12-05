@@ -3,6 +3,8 @@ extends Node2D
 @onready var remaining_label: Label = $CanvasLayer/RemainingLabel
 @onready var caught_label: Label = $CanvasLayer/CaughtLabel
 @onready var health_container: HBoxContainer = $CanvasLayer/HealthContainer
+@onready var difficulty_label: Label = $CanvasLayer/DifficultyLabel
+@onready var game_state_label: Label = $CanvasLayer/GameStateLabel
 @export var spawner_path: NodePath = "../KittenSpawner"
 @export var heart_texture: Texture2D
 @export var heart_empty_texture: Texture2D
@@ -22,10 +24,22 @@ func _ready() -> void:
 		update_remaining_label()
 		update_caught_label()
 		spawner.kitten_spawned.connect(_on_kitten_spawned)
+		spawner.spawning_started.connect(_on_spawning_started)
+		spawner.difficulty_increased.connect(_on_difficulty_increased)
+
+	# Show READY at game start, will stay until spawning begins
+	game_state_label.text = "READY"
+	game_state_label.visible = true
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("ui_cancel"):
 		get_tree().quit()
+
+func flash_text(text: String, duration: float) -> void:
+	game_state_label.text = text
+	game_state_label.visible = true
+	await get_tree().create_timer(duration).timeout
+	game_state_label.visible = false
 
 func create_health_hearts() -> void:
 	if heart_texture == null or heart_empty_texture == null:
@@ -62,6 +76,19 @@ func take_damage(amount: int = 1) -> void:
 func _on_kitten_spawned() -> void:
 	kittens_remaining -= 1
 	update_remaining_label()
+
+func _on_spawning_started() -> void:
+	# Hide READY, then flash GO in green
+	game_state_label.visible = false
+	game_state_label.add_theme_color_override("font_color", Color(0, 1, 0, 1))
+	await flash_text("GO", 1.5)
+	# Reset back to white for future uses
+	game_state_label.add_theme_color_override("font_color", Color(1, 1, 1, 1))
+
+func _on_difficulty_increased() -> void:
+	difficulty_label.visible = true
+	await get_tree().create_timer(2.0).timeout
+	difficulty_label.visible = false
 
 func update_remaining_label() -> void:
 	remaining_label.text = "Remaining: %d" % kittens_remaining
