@@ -1,0 +1,139 @@
+@tool
+extends Node2D
+
+signal kitten_spawned
+
+@export var cat_scene: PackedScene
+@export var debris_scene: PackedScene
+@export var spawn_count: int = 1000
+@export var building_path: NodePath = "../building"
+@export var initial_delay: float = 5.0
+@export var min_spawn_interval: float = 3.0
+@export var max_spawn_interval: float = 7.0
+@export var spawn_height_percent: float = 0.5
+@export var debris_spawn_chance: float = 0.1
+
+@export var difficulty_every_n_spawns: int = 73
+@export var spawn_interval_reduction: float = 0.2
+@export var debris_chance_increase: float = 0.02
+@export var min_spawn_interval_limit: float = 0.5
+
+@export var min_x_impulse: float = -500.0
+@export var max_x_impulse: float = 500.0
+@export var min_y_impulse: float = -500.0
+@export var max_y_impulse: float = -100.0
+
+var current_min_spawn_interval: float
+var current_max_spawn_interval: float
+var current_debris_spawn_chance: float
+var kitten_spawn_count: int = 0
+
+func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
+
+	current_min_spawn_interval = min_spawn_interval
+	current_max_spawn_interval = max_spawn_interval
+	current_debris_spawn_chance = debris_spawn_chance
+
+	await get_tree().create_timer(initial_delay).timeout
+
+	var building = get_node_or_null(building_path)
+	if building == null:
+		push_error("Building not found at path: ", building_path)
+		return
+
+	if cat_scene == null:
+		push_error("Cat scene not assigned!")
+		return
+
+	var sprite = building.get_node_or_null("Sprite2D")
+	if sprite == null:
+		push_error("Building has no Sprite2D")
+		return
+
+	var texture_size: Vector2 = sprite.texture.get_size()
+	var building_width: float = texture_size.x * sprite.scale.x
+	var building_height: float = texture_size.y * sprite.scale.y
+
+	var building_pos: Vector2 = building.global_position
+	var spawn_height: float = building_height * spawn_height_percent
+
+	for i in range(spawn_count):
+		# Random position across the building area (excluding bottom portion)
+		var random_x := randf_range(
+			building_pos.x - building_width / 2.0,
+			building_pos.x + building_width / 2.0
+		)
+		var random_y := randf_range(
+			building_pos.y - building_height / 2.0,
+			building_pos.y - building_height / 2.0 + spawn_height
+		)
+
+		var spawned: Node2D
+		var is_debris := false
+
+		if debris_scene != null and randf() < current_debris_spawn_chance:
+			spawned = debris_scene.instantiate() as Node2D
+			is_debris = true
+		else:
+			spawned = cat_scene.instantiate() as Node2D
+			spawned.add_to_group("kittens")
+			kitten_spawn_count += 1
+			kitten_spawned.emit()
+			check_difficulty_increase()
+
+		spawned.global_position = Vector2(random_x, random_y)
+		get_parent().add_child(spawned)
+
+		# Apply random impulse to the RigidBody2D
+		var rb := spawned as RigidBody2D
+		if rb != null:
+			var impulse_x := randf_range(min_x_impulse, max_x_impulse)
+			var impulse_y := randf_range(min_y_impulse, max_y_impulse)
+			rb.apply_central_impulse(Vector2(impulse_x, impulse_y))
+
+		# Wait before spawning the next one (skip wait after the last spawn)
+		if i < spawn_count - 1:
+			await get_tree().create_timer(randf_range(current_min_spawn_interval, current_max_spawn_interval)).timeout
+
+
+func check_difficulty_increase() -> void:
+	if kitten_spawn_count % difficulty_every_n_spawns == 0 and kitten_spawn_count > 0:
+		current_min_spawn_interval = max(current_min_spawn_interval - spawn_interval_reduction, min_spawn_interval_limit)
+		current_max_spawn_interval = max(current_max_spawn_interval - spawn_interval_reduction, min_spawn_interval_limit)
+		current_debris_spawn_chance = min(current_debris_spawn_chance + debris_chance_increase, 1.0)
+
+
+func _process(_delta: float) -> void:
+	if Engine.is_editor_hint():
+		queue_redraw()
+
+
+func _draw() -> void:
+	if not Engine.is_editor_hint():
+		return
+
+	var building = get_node_or_null(building_path)
+	if building == null:
+		return
+
+	var sprite = building.get_node_or_null("Sprite2D")
+	if sprite == null or sprite.texture == null:
+		return
+
+	var texture_size: Vector2 = sprite.texture.get_size()
+	var building_width: float = texture_size.x * sprite.scale.x
+	var building_height: float = texture_size.y * sprite.scale.y
+	var spawn_height: float = building_height * spawn_height_percent
+
+	# Convert building global position to local position relative to this node
+	var local_pos: Vector2 = to_local(building.global_position)
+	var rect = Rect2(
+		local_pos.x - building_width / 2.0,
+		local_pos.y - building_height / 2.0,
+		building_width,
+		spawn_height
+	)
+
+	draw_rect(rect, Color.GREEN, false, 2.0)

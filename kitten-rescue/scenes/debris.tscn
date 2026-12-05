@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://oii2hlfadgy1"]
+
+[ext_resource type="Texture2D" uid="uid://c207lars1j8wk" path="res://images/square.png" id="1_wkiee"]
+[ext_resource type="Script" uid="uid://b7k3n9a2c1x5y" path="res://scripts/falling_object.gd" id="1_debris"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s4vdx"]
+radius = 14.0
+
+[node name="Debris" type="RigidBody2D" unique_id=596402756]
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_debris")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=298329330]
+modulate = Color(0.99999994, 0.15415737, 0.24733198, 1)
+texture = ExtResource("1_wkiee")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1263483954]
+shape = SubResource("CircleShape2D_s4vdx")

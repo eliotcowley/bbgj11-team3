@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://quto0rtdowx5"]
+
+[ext_resource type="Texture2D" uid="uid://b2ns83cvebk8y" path="res://icon.svg" id="1_hpm1y"]
+[ext_resource type="Script" uid="uid://b7k3n9a2c1x5y" path="res://scripts/falling_object.gd" id="1_kitten"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_12345"]
+radius = 30.0
+
+[node name="Kitten" type="RigidBody2D" unique_id=198890654]
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_kitten")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1231077611]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_hpm1y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1500000000]
+shape = SubResource("CircleShape2D_12345")

@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://d17k2rcn34u50"]
+
+[ext_resource type="Script" uid="uid://c2m2cc6hvo2or" path="res://scripts/game_controller.gd" id="1_vq0e2"]
+[ext_resource type="Texture2D" uid="uid://c207lars1j8wk" path="res://images/square.png" id="2_heart"]
+
+[node name="GameController" type="Node2D" unique_id=1395448737]
+script = ExtResource("1_vq0e2")
+heart_texture = ExtResource("2_heart")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2000000000]
+
+[node name="HealthContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=2000000003]
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 10.0
+offset_bottom = 10.0
+theme_override_constants/separation = 5
+
+[node name="RemainingLabel" type="Label" parent="CanvasLayer" unique_id=2000000001]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -200.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 40.0
+theme_override_font_sizes/font_size = 24
+text = "Remaining: 0"
+horizontal_alignment = 2
+
+[node name="CaughtLabel" type="Label" parent="CanvasLayer" unique_id=2000000002]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -200.0
+offset_top = 45.0
+offset_right = -10.0
+offset_bottom = 75.0
+theme_override_font_sizes/font_size = 24
+text = "Caught: 0"
+horizontal_alignment = 2

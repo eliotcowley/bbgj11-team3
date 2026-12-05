@@ -5,7 +5,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
 size = Vector2(1600, 64)
 
-[node name="Ground" type="StaticBody2D" unique_id=399536076]
+[node name="Ground" type="StaticBody2D" unique_id=399536076 groups=["ground"]]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1765806020]
 modulate = Color(0, 1, 0, 1)
