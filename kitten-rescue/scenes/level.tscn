@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cyrk107pfrxb6"]
+
+[ext_resource type="PackedScene" uid="uid://dfjv61gj41o3q" path="res://scenes/building.tscn" id="1_2q6dc"]
+[ext_resource type="PackedScene" uid="uid://quto0rtdowx5" path="res://scenes/cat.tscn" id="2_w7c3h"]
+[ext_resource type="PackedScene" uid="uid://b46wv3l5hq7qy" path="res://scenes/ground.tscn" id="3_w8frs"]
+
+[node name="Level" type="Node2D" unique_id=513490880]
+
+[node name="building" parent="." unique_id=925925633 instance=ExtResource("1_2q6dc")]
+position = Vector2(576, 336)
+
+[node name="Cat" parent="." unique_id=198890654 instance=ExtResource("2_w7c3h")]
+position = Vector2(416, 122)
+
+[node name="Ground" parent="." unique_id=399536076 instance=ExtResource("3_w8frs")]
+position = Vector2(571, 616)

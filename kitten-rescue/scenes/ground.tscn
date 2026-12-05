@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b46wv3l5hq7qy"]
+
+[ext_resource type="Texture2D" uid="uid://c207lars1j8wk" path="res://images/square.png" id="1_pybca"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(1600, 64)
+
+[node name="Ground" type="StaticBody2D" unique_id=399536076]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1765806020]
+modulate = Color(0, 1, 0, 1)
+scale = Vector2(50, 2)
+texture = ExtResource("1_pybca")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1765806021]
+shape = SubResource("RectangleShape2D_ground")
