@@ -13,7 +13,7 @@
 building_path = NodePath("../Building")
 
 [node name="Building" parent="." unique_id=925925633 instance=ExtResource("1_2q6dc")]
-position = Vector2(270, 496)
+position = Vector2(270, 512)
 
 [node name="Ground" parent="." unique_id=399536076 instance=ExtResource("3_w8frs")]
 position = Vector2(270, 928)
