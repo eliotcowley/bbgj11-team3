@@ -20,6 +20,7 @@ func _ready() -> void:
 	if spawner != null:
 		kittens_remaining = spawner.spawn_count
 		update_remaining_label()
+		update_caught_label()
 		spawner.kitten_spawned.connect(_on_kitten_spawned)
 
 func _process(_delta: float) -> void:
