@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://b84585v5e8a0j" path="res://scripts/background_audio.gd" id="8_b121j"]
 
 [sub_resource type="Gradient" id="Gradient_b121j"]
+interpolation_mode = 1
 offsets = PackedFloat32Array(0, 0.24940617, 0.5700713, 0.8147268)
 colors = PackedColorArray(0.120477736, 0.14311394, 0.19970445, 1, 0.10815434, 0.1285359, 0.24674894, 1, 0.141738, 0.16585389, 0.31198484, 1, 0.17504224, 0.20316249, 0.3727322, 1)
 
@@ -65,8 +66,6 @@ catch_sound = ExtResource("3_klq6b")
 
 [node name="KittenSpawner" parent="." unique_id=1229059093 instance=ExtResource("4_mx8sn")]
 building_path = NodePath("../Building")
-unlock_animations = null
-unlock_after = null
 
 [node name="Building" parent="." unique_id=925925633 instance=ExtResource("1_2q6dc")]
 visible = false

@@ -4,8 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://dtvflmhvrtnga" path="res://images/cats/cat_fall_2.png" id="2_fall_2"]
 [ext_resource type="Texture2D" uid="uid://dy4f3j4auvgom" path="res://images/cats/cat_fall_3.png" id="3_fall_3"]
 [ext_resource type="Texture2D" uid="uid://fy7im5y3y37x" path="res://images/cats/cat_caught2.png" id="4_caught"]
-[ext_resource type="Texture2D" path="res://images/cats/cat_missed.png" id="5_missed"]
-[ext_resource type="Texture2D" path="res://images/cats/cat_run.png" id="6_run"]
+[ext_resource type="Texture2D" uid="uid://bdluhaowrplc2" path="res://images/cats/cat_missed.png" id="5_missed"]
+[ext_resource type="Texture2D" uid="uid://o6rhaewe4706" path="res://images/cats/cat_run.png" id="6_run"]
 
 [sub_resource type="AtlasTexture" id="Atlas_caught_0"]
 atlas = ExtResource("4_caught")
@@ -142,7 +142,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("Atlas_caught_3")
 }],
-"loop": true,
+"loop": 1,
 "name": &"caught",
 "speed": 4.0
 }, {
@@ -159,7 +159,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("Atlas_fall_1_3")
 }],
-"loop": true,
+"loop": 1,
 "name": &"fall_1",
 "speed": 4.0
 }, {
@@ -176,7 +176,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("Atlas_fall_2_3")
 }],
-"loop": true,
+"loop": 1,
 "name": &"fall_2",
 "speed": 4.0
 }, {
@@ -193,7 +193,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("Atlas_fall_3_3")
 }],
-"loop": true,
+"loop": 1,
 "name": &"fall_3",
 "speed": 4.0
 }, {
@@ -222,7 +222,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("Atlas_missed_7")
 }],
-"loop": false,
+"loop": 0,
 "name": &"missed",
 "speed": 8.0
 }, {
@@ -245,7 +245,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("Atlas_run_5")
 }],
-"loop": true,
+"loop": 1,
 "name": &"run",
 "speed": 10.0
 }]
