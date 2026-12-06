@@ -1,0 +1,141 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://ckngbe6wg0aha"]
+
+[ext_resource type="Texture2D" uid="uid://r60tqw1wspc1" path="res://images/cats/cat_fall_1.png" id="1_fall_1"]
+[ext_resource type="Texture2D" uid="uid://dtvflmhvrtnga" path="res://images/cats/cat_fall_2.png" id="2_fall_2"]
+[ext_resource type="Texture2D" uid="uid://dy4f3j4auvgom" path="res://images/cats/cat_fall_3.png" id="3_fall_3"]
+[ext_resource type="Texture2D" uid="uid://fy7im5y3y37x" path="res://images/cats/cat_caught2.png" id="4_caught"]
+
+[sub_resource type="AtlasTexture" id="Atlas_caught_0"]
+atlas = ExtResource("4_caught")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_caught_1"]
+atlas = ExtResource("4_caught")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_caught_2"]
+atlas = ExtResource("4_caught")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_caught_3"]
+atlas = ExtResource("4_caught")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_fall_1_0"]
+atlas = ExtResource("1_fall_1")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_fall_1_1"]
+atlas = ExtResource("1_fall_1")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_fall_1_2"]
+atlas = ExtResource("1_fall_1")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_fall_1_3"]
+atlas = ExtResource("1_fall_1")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_fall_2_0"]
+atlas = ExtResource("2_fall_2")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_fall_2_1"]
+atlas = ExtResource("2_fall_2")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_fall_2_2"]
+atlas = ExtResource("2_fall_2")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_fall_2_3"]
+atlas = ExtResource("2_fall_2")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_fall_3_0"]
+atlas = ExtResource("3_fall_3")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_fall_3_1"]
+atlas = ExtResource("3_fall_3")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_fall_3_2"]
+atlas = ExtResource("3_fall_3")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_fall_3_3"]
+atlas = ExtResource("3_fall_3")
+region = Rect2(96, 0, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_caught_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_caught_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_caught_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_caught_3")
+}],
+"loop": 1,
+"name": &"caught",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_fall_1_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_fall_1_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_fall_1_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_fall_1_3")
+}],
+"loop": 1,
+"name": &"fall_1",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_fall_2_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_fall_2_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_fall_2_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_fall_2_3")
+}],
+"loop": 1,
+"name": &"fall_2",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_fall_3_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_fall_3_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_fall_3_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_fall_3_3")
+}],
+"loop": 1,
+"name": &"fall_3",
+"speed": 4.0
+}]

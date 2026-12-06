@@ -7,13 +7,36 @@
 
 [node name="Level" type="Node2D" unique_id=513490880]
 
+[node name="Background" type="ColorRect" parent="." unique_id=1620393117]
+offset_right = 540.0
+offset_bottom = 1200.0
+mouse_filter = 2
+color = Color(0.6392157, 0.69411767, 0.5411765, 1)
+
 [node name="GameController" parent="." unique_id=1395448737 instance=ExtResource("1_mx8sn")]
 
 [node name="KittenSpawner" parent="." unique_id=1229059093 instance=ExtResource("4_mx8sn")]
 building_path = NodePath("../Building")
 
 [node name="Building" parent="." unique_id=925925633 instance=ExtResource("1_2q6dc")]
+visible = false
 position = Vector2(270, 512)
 
 [node name="Ground" parent="." unique_id=399536076 instance=ExtResource("3_w8frs")]
+visible = false
 position = Vector2(270, 928)
+
+[node name="Snow" type="CPUParticles2D" parent="." unique_id=1781080740]
+position = Vector2(270, -12)
+amount = 120
+lifetime = 12.0
+preprocess = 12.0
+emission_shape = 3
+emission_rect_extents = Vector2(285, 3)
+direction = Vector2(0, 1)
+spread = 15.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 45.0
+initial_velocity_max = 90.0
+scale_amount_min = 3.0
+scale_amount_max = 6.0
