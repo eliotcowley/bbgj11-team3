@@ -1,5 +1,5 @@
 extends Area2D
-## Firefighters holding a blanket. Moves left/right and catches falling objects.
+## Safety net. Moves left/right and catches falling objects.
 ## Emits signals only; the game system decides what they mean (score, health, ...).
 
 signal kitten_caught
@@ -8,11 +8,18 @@ signal debris_hit
 @export var speed: float = 500.0
 ## Distance kept between the player's center and each screen edge.
 @export var edge_margin: float = 130.0
+## Combo popup ("x5") shown next to a caught kitten.
+@export var combo_min_streak: int = 2     # first streak number that shows a popup
+## Pixel font strip: 11 cells of 5x7 px in the order "x0123456789" (outline included).
+@export var combo_digits: Texture2D  # empty = res://images/combo_digits.png
+@export var combo_scale: float = 5.0      # same pixel size as the cats
+@export var combo_time: float = 0.8       # seconds the popup is visible
+@export var combo_rise: float = 24.0      # pixels it floats up while fading
 
 @onready var visual: Node2D = $Visual
-@onready var streak_label: Label = $StreakLabel
 
 var flash_tween: Tween
+var _last_catch_x: float = 0.0  # x (relative to the net) where the last kitten sits
 
 func _ready() -> void:
 	area_entered.connect(_on_area_entered)
@@ -28,17 +35,53 @@ func _on_area_entered(area: Area2D) -> void:
 		_flash()
 		debris_hit.emit()
 	elif area.is_in_group("kittens"):
-		area.queue_free()
+		# Kittens with a catch() play their caught animation on the blanket, then remove themselves.
+		_last_catch_x = to_local(area.global_position).x
+		if "caught_max_x" in area:
+			_last_catch_x = clampf(_last_catch_x, -area.caught_max_x, area.caught_max_x)
+		if area.has_method("catch"):
+			area.catch(self)
+		else:
+			area.queue_free()
 		kitten_caught.emit()
 
-## Called by the game system to display the current streak above the blanket.
-func show_streak(streak: int, multiplier: int, is_max: bool = false) -> void:
-	streak_label.visible = streak > 0
-	streak_label.text = "Streak: %d" % streak
-	if is_max:
-		streak_label.text += " MAX"
-	elif multiplier > 1:
-		streak_label.text += " x%d" % multiplier
+## Called by the game system after every catch/miss. Pops up a short "x5"
+## at the top-left of the kitten that was just caught, then fades it away.
+func show_streak(streak: int, _multiplier: int, _is_max: bool = false) -> void:
+	if streak < combo_min_streak:
+		return
+	if combo_digits == null:
+		combo_digits = load("res://images/combo_digits.png")
+	var popup := Node2D.new()
+	popup.scale = Vector2(combo_scale, combo_scale)
+	popup.z_index = 2
+	var text := "x%d" % streak
+	var x := 0
+	for ch in text:
+		var cell := "x0123456789".find(ch)
+		if cell < 0:
+			continue
+		var glyph := Sprite2D.new()
+		glyph.texture = combo_digits
+		glyph.centered = false
+		glyph.region_enabled = true
+		glyph.region_rect = Rect2(cell * 5, 0, 5, 7)
+		glyph.position = Vector2(x, 0)
+		popup.add_child(glyph)
+		x += 5 if ch == "x" else 4  # outlines overlap by 1 px; a 1 px gap after the x
+	var size := Vector2(x + 1, 7) * combo_scale
+	# Caught kitten: 5x sprite centred 80 px above the net centre; its body's
+	# top-left is about 35 px left of the kitten and 60 px above the net centre.
+	var cat_top_left := Vector2(_last_catch_x - 35.0, -60.0)
+	popup.position = cat_top_left - size + Vector2(8, 8)
+	# Near the left screen edge: keep the text on screen.
+	popup.position.x = maxf(popup.position.x, 8.0 - global_position.x)
+	add_child(popup)
+	var tween := popup.create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(popup, "position:y", popup.position.y - combo_rise, combo_time)
+	tween.tween_property(popup, "modulate:a", 0.0, combo_time * 0.5).set_delay(combo_time * 0.5)
+	tween.chain().tween_callback(popup.queue_free)
 
 func _flash() -> void:
 	if flash_tween != null:

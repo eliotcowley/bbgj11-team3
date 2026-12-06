@@ -4,13 +4,13 @@
 [ext_resource type="SpriteFrames" path="res://images/cats/kitten_frames.tres" id="2_frames"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_12345"]
-radius = 30.0
+radius = 37.5
 
 [node name="Kitten" type="Area2D" unique_id=198890654]
 script = ExtResource("1_kitten")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1231077611]
-scale = Vector2(4, 4)
+scale = Vector2(5, 5)
 sprite_frames = ExtResource("2_frames")
 animation = &"fall_1"
 
