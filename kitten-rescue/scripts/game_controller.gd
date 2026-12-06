@@ -52,6 +52,8 @@ func _ready() -> void:
 	GameState.slow_time_ended.connect(_on_slow_time_ended)
 	GameState.spawn_rate_boost_started.connect(_on_spawn_rate_boost_started)
 	GameState.spawn_rate_boost_ended.connect(_on_spawn_rate_boost_ended)
+	GameState.extend_basket_started.connect(_on_extend_basket_started)
+	GameState.extend_basket_ended.connect(_on_extend_basket_ended)
 
 	# Show READY at game start, will stay until spawning begins
 	game_state_label.text = "READY"
@@ -65,11 +67,15 @@ func _process(_delta: float) -> void:
 		get_tree().paused = false
 		get_tree().reload_current_scene()
 
-func flash_text(text: String, duration: float) -> void:
+func flash_text(text: String, duration: float, font_size: int = -1) -> void:
+	if font_size > 0:
+		game_state_label.add_theme_font_size_override("font_size", font_size)
 	game_state_label.text = text
 	game_state_label.visible = true
 	await get_tree().create_timer(duration).timeout
 	game_state_label.visible = false
+	if font_size > 0:
+		game_state_label.remove_theme_font_size_override("font_size")
 
 func create_health_hearts() -> void:
 	if heart_texture == null or heart_empty_texture == null:
@@ -194,3 +200,10 @@ func _on_spawn_rate_boost_started(_duration: float) -> void:
 func _on_spawn_rate_boost_ended() -> void:
 	game_state_label.add_theme_color_override("font_color", Color(1, 1, 1, 1))
 	flash_text("NORMAL\nSPAWN", 1.0)
+
+func _on_extend_basket_started(_duration: float) -> void:
+	game_state_label.add_theme_color_override("font_color", Color(0.2, 1, 0.4, 1))
+	flash_text("WIDE!", 1.5)
+
+func _on_extend_basket_ended() -> void:
+	game_state_label.add_theme_color_override("font_color", Color(1, 1, 1, 1))

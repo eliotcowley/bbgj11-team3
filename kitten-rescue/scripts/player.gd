@@ -18,12 +18,19 @@ signal powerup_caught
 @export var combo_rise: float = 24.0      # pixels it floats up while fading
 
 @onready var visual: Node2D = $Visual
+@onready var collision_shape: CollisionShape2D = $CollisionShape2D
 
 var flash_tween: Tween
 var _last_catch_x: float = 0.0  # x (relative to the net) where the last kitten sits
+var _original_visual_scale_x: float
+var _original_collision_scale_x: float
 
 func _ready() -> void:
 	area_entered.connect(_on_area_entered)
+	_original_visual_scale_x = visual.scale.x
+	_original_collision_scale_x = collision_shape.scale.x
+	GameState.extend_basket_started.connect(_on_extend_basket_started)
+	GameState.extend_basket_ended.connect(_on_extend_basket_ended)
 
 func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis("move_left", "move_right")
@@ -42,6 +49,10 @@ func _on_area_entered(area: Area2D) -> void:
 	elif area.is_in_group("increase_spawns_powerups"):
 		area.queue_free()
 		GameState.activate_spawn_rate_boost(GameState.spawn_rate_boost_duration, GameState.spawn_rate_boost_multiplier)
+		powerup_caught.emit()
+	elif area.is_in_group("extend_basket_powerups"):
+		area.queue_free()
+		GameState.activate_extend_basket(GameState.extend_basket_duration, GameState.extend_basket_scale)
 		powerup_caught.emit()
 	elif area.is_in_group("kittens"):
 		# Kittens with a catch() play their caught animation on the blanket, then remove themselves.
@@ -98,3 +109,11 @@ func _flash() -> void:
 	visual.modulate = Color(1, 0.3, 0.3)
 	flash_tween = create_tween()
 	flash_tween.tween_property(visual, "modulate", Color.WHITE, 0.3)
+
+func _on_extend_basket_started(_duration: float) -> void:
+	visual.scale.x = _original_visual_scale_x * GameState.extend_basket_scale
+	collision_shape.scale.x = _original_collision_scale_x * GameState.extend_basket_scale
+
+func _on_extend_basket_ended() -> void:
+	visual.scale.x = _original_visual_scale_x
+	collision_shape.scale.x = _original_collision_scale_x
