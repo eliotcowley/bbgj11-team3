@@ -65,6 +65,7 @@ centered = false
 catch_sound = ExtResource("3_klq6b")
 
 [node name="KittenSpawner" parent="." unique_id=1229059093 instance=ExtResource("4_mx8sn")]
+debug_spawn_count = 50
 building_path = NodePath("../Building")
 
 [node name="Building" parent="." unique_id=925925633 instance=ExtResource("1_2q6dc")]

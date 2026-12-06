@@ -5,6 +5,7 @@ signal kitten_spawned
 signal kitten_missed
 signal spawning_started
 signal difficulty_increased
+signal all_kittens_spawned
 
 @export var cat_scene: PackedScene
 @export var debris_scene: PackedScene
@@ -13,6 +14,13 @@ signal difficulty_increased
 @export var extend_basket_scene: PackedScene
 @export var extra_heart_scene: PackedScene
 @export var spawn_count: int = 1000
+
+@export_group("Debug")
+## When true, overrides spawn_count with debug_spawn_count for quick end-game testing.
+@export var debug_mode: bool = false
+@export var debug_spawn_count: int = 100
+@export_group("")
+
 @export var building_path: NodePath = "../building"
 @export var initial_delay: float = 3.0
 @export var min_spawn_interval: float = 1.0
@@ -76,7 +84,7 @@ func _ready() -> void:
 	var building_pos: Vector2 = building.global_position
 	var spawn_height: float = building_height * spawn_height_percent
 
-	for i in range(spawn_count):
+	while kitten_spawn_count < spawn_count:
 		if not running:
 			return
 
@@ -127,11 +135,11 @@ func _ready() -> void:
 		spawned.global_position = Vector2(random_x, random_y)
 		get_parent().add_child(spawned)
 
-		# Wait before spawning the next one (skip wait after the last spawn)
-		if i < spawn_count - 1:
-			var wait_time := randf_range(current_min_spawn_interval, current_max_spawn_interval) * GameState.spawn_rate_multiplier
-			await get_tree().create_timer(wait_time).timeout
+		# Wait before spawning the next one
+		var wait_time := randf_range(current_min_spawn_interval, current_max_spawn_interval) * GameState.spawn_rate_multiplier
+		await get_tree().create_timer(wait_time).timeout
 
+	all_kittens_spawned.emit()
 
 func stop() -> void:
 	running = false
