@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://d17k2rcn34u50" path="res://scenes/game_controller.tscn" id="1_mx8sn"]
 [ext_resource type="PackedScene" uid="uid://b46wv3l5hq7qy" path="res://scenes/ground.tscn" id="3_w8frs"]
 [ext_resource type="PackedScene" uid="uid://235mfo16p4jl" path="res://scenes/kitten_spawner.tscn" id="4_mx8sn"]
-
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="5_player"]
 
 [node name="Level" type="Node2D" unique_id=513490880]
@@ -28,7 +27,7 @@ position = Vector2(270, 512)
 visible = false
 position = Vector2(270, 928)
 
-[node name="Player" parent="." instance=ExtResource("5_player")]
+[node name="Player" parent="." unique_id=679561222 instance=ExtResource("5_player")]
 position = Vector2(270, 872)
 
 [node name="Snow" type="CPUParticles2D" parent="." unique_id=1781080740]
