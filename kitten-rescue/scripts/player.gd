@@ -35,9 +35,13 @@ func _on_area_entered(area: Area2D) -> void:
 		area.queue_free()
 		_flash()
 		debris_hit.emit()
-	elif area.is_in_group("powerups"):
+	elif area.is_in_group("slow_time_powerups"):
 		area.queue_free()
-		GameState.activate_slow_time(30.0, 0.5)
+		GameState.activate_slow_time(GameState.slow_time_duration, GameState.slow_time_multiplier)
+		powerup_caught.emit()
+	elif area.is_in_group("increase_spawns_powerups"):
+		area.queue_free()
+		GameState.activate_spawn_rate_boost(GameState.spawn_rate_boost_duration, GameState.spawn_rate_boost_multiplier)
 		powerup_caught.emit()
 	elif area.is_in_group("kittens"):
 		# Kittens with a catch() play their caught animation on the blanket, then remove themselves.

@@ -9,6 +9,7 @@ signal difficulty_increased
 @export var cat_scene: PackedScene
 @export var debris_scene: PackedScene
 @export var slow_powerup_scene: PackedScene
+@export var increase_spawns_scene: PackedScene
 @export var spawn_count: int = 1000
 @export var building_path: NodePath = "../building"
 @export var initial_delay: float = 3.0
@@ -17,6 +18,7 @@ signal difficulty_increased
 @export var spawn_height_percent: float = 0.5
 @export var debris_spawn_chance: float = 0.0
 @export var slow_powerup_spawn_chance: float = 0.01
+@export var increase_spawns_chance: float = 0.05
 
 @export var difficulty_every_n_spawns: int = 10
 @export var min_spawn_interval_reduction: float = 0.00889
@@ -85,6 +87,9 @@ func _ready() -> void:
 		if slow_powerup_scene != null and randf() < slow_powerup_spawn_chance:
 			spawned = slow_powerup_scene.instantiate() as Node2D
 			is_powerup = true
+		elif increase_spawns_scene != null and randf() < increase_spawns_chance:
+			spawned = increase_spawns_scene.instantiate() as Node2D
+			is_powerup = true
 		elif debris_scene != null and randf() < current_debris_spawn_chance:
 			spawned = debris_scene.instantiate() as Node2D
 			is_debris = true
@@ -101,7 +106,8 @@ func _ready() -> void:
 
 		# Wait before spawning the next one (skip wait after the last spawn)
 		if i < spawn_count - 1:
-			await get_tree().create_timer(randf_range(current_min_spawn_interval, current_max_spawn_interval)).timeout
+			var wait_time := randf_range(current_min_spawn_interval, current_max_spawn_interval) * GameState.spawn_rate_multiplier
+			await get_tree().create_timer(wait_time).timeout
 
 
 func stop() -> void:

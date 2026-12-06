@@ -15,6 +15,10 @@ run/main_scene="uid://cyrk107pfrxb6"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+GameState="*res://scripts/game_state.gd"
+
 [display]
 
 window/size/viewport_width=540
@@ -51,10 +55,6 @@ move_right={
 [physics]
 
 3d/physics_engine="Jolt Physics"
-
-[autoload]
-
-GameState="*res://scripts/game_state.gd"
 
 [rendering]
 

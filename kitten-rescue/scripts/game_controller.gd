@@ -17,6 +17,8 @@ extends Node2D
 @export var streak_step: int = 10
 ## Highest point multiplier a streak can reach.
 @export var max_multiplier: int = 2
+## Points awarded when any power-up is caught.
+@export var powerup_score_bonus: int = 50
 
 var kittens_remaining: int = 0
 var kittens_caught: int = 0
@@ -48,6 +50,8 @@ func _ready() -> void:
 
 	GameState.slow_time_started.connect(_on_slow_time_started)
 	GameState.slow_time_ended.connect(_on_slow_time_ended)
+	GameState.spawn_rate_boost_started.connect(_on_spawn_rate_boost_started)
+	GameState.spawn_rate_boost_ended.connect(_on_spawn_rate_boost_ended)
 
 	# Show READY at game start, will stay until spawning begins
 	game_state_label.text = "READY"
@@ -172,7 +176,7 @@ func get_multiplier() -> int:
 	return mini(1 + streak / streak_step, max_multiplier)
 
 func _on_powerup_caught() -> void:
-	score += 50
+	score += powerup_score_bonus
 	update_score_label()
 
 func _on_slow_time_started(_duration: float) -> void:
@@ -182,3 +186,11 @@ func _on_slow_time_started(_duration: float) -> void:
 func _on_slow_time_ended() -> void:
 	game_state_label.add_theme_color_override("font_color", Color(1, 1, 1, 1))
 	flash_text("SPEED\nUP!", 1.0)
+
+func _on_spawn_rate_boost_started(_duration: float) -> void:
+	game_state_label.add_theme_color_override("font_color", Color(1, 0.8, 0.2, 1))
+	flash_text("SPAWN\nBOOST!", 1.5)
+
+func _on_spawn_rate_boost_ended() -> void:
+	game_state_label.add_theme_color_override("font_color", Color(1, 1, 1, 1))
+	flash_text("NORMAL\nSPAWN", 1.0)

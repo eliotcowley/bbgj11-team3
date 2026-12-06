@@ -4,9 +4,11 @@
 [ext_resource type="PackedScene" uid="uid://quto0rtdowx5" path="res://scenes/kitten.tscn" id="1_catscn"]
 [ext_resource type="PackedScene" uid="uid://oii2hlfadgy1" path="res://scenes/debris.tscn" id="3_h6m7m"]
 [ext_resource type="PackedScene" uid="uid://6u7ptpxihnr1" path="res://scenes/slow_time_powerup.tscn" id="4_gqulb"]
+[ext_resource type="PackedScene" uid="uid://c3x8p7ram2j4a" path="res://scenes/increase_spawns_powerup.tscn" id="5_2xvux"]
 
 [node name="KittenSpawner" type="Node2D" unique_id=1229059093]
 script = ExtResource("1_4ca32")
 cat_scene = ExtResource("1_catscn")
 debris_scene = ExtResource("3_h6m7m")
 slow_powerup_scene = ExtResource("4_gqulb")
+increase_spawns_scene = ExtResource("5_2xvux")

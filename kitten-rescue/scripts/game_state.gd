@@ -4,19 +4,39 @@ extends Node
 
 signal slow_time_started(duration: float)
 signal slow_time_ended
+signal spawn_rate_boost_started(duration: float)
+signal spawn_rate_boost_ended
+
+## Slow-time power-up: how long it lasts (seconds).
+@export var slow_time_duration: float = 30.0
+## Slow-time power-up: multiplier for fall speed (0.5 = half speed).
+@export var slow_time_multiplier: float = 0.5
+
+## Increase-spawns power-up: how long it lasts (seconds).
+@export var spawn_rate_boost_duration: float = 30.0
+## Increase-spawns power-up: multiplier for spawn intervals (0.5 = twice as fast).
+@export var spawn_rate_boost_multiplier: float = 0.5
 
 var fall_speed_multiplier: float = 1.0
+var spawn_rate_multiplier: float = 1.0
+
 var slow_time_timer: Timer
+var spawn_rate_timer: Timer
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	# Create an internal timer so we don't rely on any scene node.
+	# Create internal timers so we don't rely on any scene node.
 	slow_time_timer = Timer.new()
 	slow_time_timer.one_shot = true
 	slow_time_timer.timeout.connect(_on_slow_time_timeout)
 	add_child(slow_time_timer)
 
-## Activate slow time.  falling_object.gd reads fall_speed_multiplier every frame.
+	spawn_rate_timer = Timer.new()
+	spawn_rate_timer.one_shot = true
+	spawn_rate_timer.timeout.connect(_on_spawn_rate_timeout)
+	add_child(spawn_rate_timer)
+
+## Activate slow time. falling_object.gd reads fall_speed_multiplier every frame.
 func activate_slow_time(duration: float = 30.0, multiplier: float = 0.5) -> void:
 	fall_speed_multiplier = multiplier
 	slow_time_timer.start(duration)
@@ -25,3 +45,13 @@ func activate_slow_time(duration: float = 30.0, multiplier: float = 0.5) -> void
 func _on_slow_time_timeout() -> void:
 	fall_speed_multiplier = 1.0
 	slow_time_ended.emit()
+
+## Activate spawn-rate boost. kitten_spawner.gd reads spawn_rate_multiplier when waiting.
+func activate_spawn_rate_boost(duration: float = 30.0, multiplier: float = 0.5) -> void:
+	spawn_rate_multiplier = multiplier
+	spawn_rate_timer.start(duration)
+	spawn_rate_boost_started.emit(duration)
+
+func _on_spawn_rate_timeout() -> void:
+	spawn_rate_multiplier = 1.0
+	spawn_rate_boost_ended.emit()
