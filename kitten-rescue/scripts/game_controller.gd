@@ -184,7 +184,7 @@ func update_streak_display() -> void:
 		player.show_streak(streak, get_multiplier(), get_multiplier() >= max_multiplier)
 
 func get_multiplier() -> int:
-	return mini(1 + streak / streak_step, max_multiplier)
+	return 1 + maxi(0, streak - 1) / streak_step
 
 func _on_powerup_caught() -> void:
 	score += powerup_score_bonus
