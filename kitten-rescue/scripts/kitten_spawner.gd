@@ -2,6 +2,7 @@
 extends Node2D
 
 signal kitten_spawned
+signal kitten_missed
 signal spawning_started
 signal difficulty_increased
 
@@ -26,6 +27,7 @@ var current_min_spawn_interval: float
 var current_max_spawn_interval: float
 var current_debris_spawn_chance: float
 var kitten_spawn_count: int = 0
+var running: bool = true
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
@@ -60,6 +62,9 @@ func _ready() -> void:
 	var spawn_height: float = building_height * spawn_height_percent
 
 	for i in range(spawn_count):
+		if not running:
+			return
+
 		# Random position across the building area (excluding bottom portion)
 		var random_x := randf_range(
 			building_pos.x - building_width / 2.0,
@@ -79,6 +84,7 @@ func _ready() -> void:
 		else:
 			spawned = cat_scene.instantiate() as Node2D
 			spawned.add_to_group("kittens")
+			spawned.landed.connect(kitten_missed.emit)
 			kitten_spawn_count += 1
 			kitten_spawned.emit()
 			check_difficulty_increase()
@@ -89,6 +95,10 @@ func _ready() -> void:
 		# Wait before spawning the next one (skip wait after the last spawn)
 		if i < spawn_count - 1:
 			await get_tree().create_timer(randf_range(current_min_spawn_interval, current_max_spawn_interval)).timeout
+
+
+func stop() -> void:
+	running = false
 
 
 func check_difficulty_increase() -> void:

@@ -1,5 +1,7 @@
 extends Area2D
 
+signal landed
+
 @export var min_fall_speed: float = 200.0
 @export var max_fall_speed: float = 400.0
 
@@ -14,4 +16,5 @@ func _process(delta: float) -> void:
 
 func _on_body_entered(body: Node) -> void:
 	if body.is_in_group("ground"):
+		landed.emit()
 		queue_free()
