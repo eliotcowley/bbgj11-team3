@@ -47,6 +47,7 @@ func _ready() -> void:
 		player.kitten_caught.connect(_on_kitten_caught)
 		player.debris_hit.connect(take_damage)
 		player.powerup_caught.connect(_on_powerup_caught)
+		player.heart_caught.connect(_on_heart_caught)
 
 	GameState.slow_time_started.connect(_on_slow_time_started)
 	GameState.slow_time_ended.connect(_on_slow_time_ended)
@@ -67,15 +68,13 @@ func _process(_delta: float) -> void:
 		get_tree().paused = false
 		get_tree().reload_current_scene()
 
-func flash_text(text: String, duration: float, font_size: int = -1) -> void:
-	if font_size > 0:
-		game_state_label.add_theme_font_size_override("font_size", font_size)
+func flash_text(text: String, duration: float, font_size: int = 128) -> void:
+	game_state_label.add_theme_font_size_override("font_size", font_size)
 	game_state_label.text = text
 	game_state_label.visible = true
 	await get_tree().create_timer(duration).timeout
 	game_state_label.visible = false
-	if font_size > 0:
-		game_state_label.remove_theme_font_size_override("font_size")
+	game_state_label.remove_theme_font_size_override("font_size")
 
 func create_health_hearts() -> void:
 	if heart_texture == null or heart_empty_texture == null:
@@ -110,6 +109,10 @@ func take_damage(amount: int = 1) -> void:
 	update_health_display()
 	if current_health == 0:
 		end_game()
+
+func heal(amount: int = 1) -> void:
+	current_health = mini(current_health + amount, max_health)
+	update_health_display()
 
 func end_game() -> void:
 	if game_over:
@@ -184,6 +187,13 @@ func get_multiplier() -> int:
 func _on_powerup_caught() -> void:
 	score += powerup_score_bonus
 	update_score_label()
+
+func _on_heart_caught() -> void:
+	if current_health < max_health:
+		heal(1)
+		flash_text("+1 HEART!", 1.0, 96)
+	else:
+		flash_text("MAX\nHEALTH!", 1.0, 96)
 
 func _on_slow_time_started(_duration: float) -> void:
 	game_state_label.add_theme_color_override("font_color", Color(0.3, 0.6, 1, 1))

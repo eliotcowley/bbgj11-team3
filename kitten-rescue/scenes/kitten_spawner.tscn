@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://6u7ptpxihnr1" path="res://scenes/slow_time_powerup.tscn" id="4_gqulb"]
 [ext_resource type="PackedScene" uid="uid://c3x8p7ram2j4a" path="res://scenes/increase_spawns_powerup.tscn" id="5_2xvux"]
 [ext_resource type="PackedScene" uid="uid://c3x8p7ram2j5b" path="res://scenes/extend_basket_powerup.tscn" id="6_ghxst"]
+[ext_resource type="PackedScene" uid="uid://c3x8p7ram2j6c" path="res://scenes/extra_heart.tscn" id="7_g2h01"]
 
 [node name="KittenSpawner" type="Node2D" unique_id=1229059093]
 script = ExtResource("1_4ca32")
@@ -14,3 +15,4 @@ debris_scene = ExtResource("3_h6m7m")
 slow_powerup_scene = ExtResource("4_gqulb")
 increase_spawns_scene = ExtResource("5_2xvux")
 extend_basket_scene = ExtResource("6_ghxst")
+extra_heart_scene = ExtResource("7_g2h01")

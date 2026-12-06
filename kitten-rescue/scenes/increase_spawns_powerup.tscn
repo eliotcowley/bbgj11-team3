@@ -4,9 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://dhyoixxhgjm53" path="res://images/increase_spawns_powerup.png" id="2_sprite"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_powerup"]
-radius = 23.0
+radius = 25.0
 
-[node name="IncreaseSpawnsPowerup" type="Area2D" unique_id=1143336977 groups=["powerups", "increase_spawns_powerups"]]
+[node name="IncreaseSpawnsPowerup" type="Area2D" unique_id=1143336977 groups=["increase_spawns_powerups", "powerups"]]
 script = ExtResource("1_powerup")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1100488419]
