@@ -235,11 +235,11 @@ func _on_slow_time_ended() -> void:
 
 func _on_spawn_rate_boost_started(_duration: float) -> void:
 	game_state_label.add_theme_color_override("font_color", Color(1, 0.8, 0.2, 1))
-	flash_text("SPAWN\nBOOST!", 1.5)
+	flash_text("SPAWN\nBOOST!", 1.5, 96)
 
 func _on_spawn_rate_boost_ended() -> void:
 	game_state_label.add_theme_color_override("font_color", Color(1, 1, 1, 1))
-	flash_text("NORMAL\nSPAWN", 1.0)
+	flash_text("NORMAL\nSPAWN", 1.0, 96)
 
 func _on_extend_basket_started(_duration: float) -> void:
 	game_state_label.add_theme_color_override("font_color", Color(0.2, 1, 0.4, 1))
