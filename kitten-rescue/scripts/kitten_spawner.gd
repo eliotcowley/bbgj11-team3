@@ -76,7 +76,7 @@ func _ready() -> void:
 	var building_pos: Vector2 = building.global_position
 	var spawn_height: float = building_height * spawn_height_percent
 
-	for i in range(spawn_count):
+	while kitten_spawn_count < spawn_count:
 		if not running:
 			return
 
@@ -127,10 +127,9 @@ func _ready() -> void:
 		spawned.global_position = Vector2(random_x, random_y)
 		get_parent().add_child(spawned)
 
-		# Wait before spawning the next one (skip wait after the last spawn)
-		if i < spawn_count - 1:
-			var wait_time := randf_range(current_min_spawn_interval, current_max_spawn_interval) * GameState.spawn_rate_multiplier
-			await get_tree().create_timer(wait_time).timeout
+		# Wait before spawning the next one
+		var wait_time := randf_range(current_min_spawn_interval, current_max_spawn_interval) * GameState.spawn_rate_multiplier
+		await get_tree().create_timer(wait_time).timeout
 
 
 func stop() -> void:
