@@ -53,6 +53,23 @@ theme_override_font_sizes/font_size = 32
 text = "Caught: 1000"
 horizontal_alignment = 2
 
+[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=2000000011]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -280.0
+offset_top = 110.0
+offset_right = -10.0
+offset_bottom = 158.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("4_rc0pn")
+theme_override_font_sizes/font_size = 32
+text = "Score: 0"
+horizontal_alignment = 2
+
 [node name="DifficultyLabel" type="Label" parent="CanvasLayer" unique_id=2000000004]
 visible = false
 anchors_preset = 8

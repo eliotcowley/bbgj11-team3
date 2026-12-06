@@ -10,6 +10,7 @@ signal debris_hit
 @export var edge_margin: float = 130.0
 
 @onready var visual: Node2D = $Visual
+@onready var streak_label: Label = $StreakLabel
 
 var flash_tween: Tween
 
@@ -29,6 +30,15 @@ func _on_area_entered(area: Area2D) -> void:
 	elif area.is_in_group("kittens"):
 		area.queue_free()
 		kitten_caught.emit()
+
+## Called by the game system to display the current streak above the blanket.
+func show_streak(streak: int, multiplier: int, is_max: bool = false) -> void:
+	streak_label.visible = streak > 0
+	streak_label.text = "Streak: %d" % streak
+	if is_max:
+		streak_label.text += " MAX"
+	elif multiplier > 1:
+		streak_label.text += " x%d" % multiplier
 
 func _flash() -> void:
 	if flash_tween != null:
