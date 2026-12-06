@@ -5,6 +5,7 @@ signal kitten_spawned
 signal kitten_missed
 signal spawning_started
 signal difficulty_increased
+signal all_kittens_spawned
 
 @export var cat_scene: PackedScene
 @export var debris_scene: PackedScene
@@ -13,6 +14,13 @@ signal difficulty_increased
 @export var extend_basket_scene: PackedScene
 @export var extra_heart_scene: PackedScene
 @export var spawn_count: int = 1000
+
+@export_group("Debug")
+## When true, overrides spawn_count with debug_spawn_count for quick end-game testing.
+@export var debug_mode: bool = false
+@export var debug_spawn_count: int = 100
+@export_group("")
+
 @export var building_path: NodePath = "../building"
 @export var initial_delay: float = 3.0
 @export var min_spawn_interval: float = 1.0
@@ -131,6 +139,7 @@ func _ready() -> void:
 		var wait_time := randf_range(current_min_spawn_interval, current_max_spawn_interval) * GameState.spawn_rate_multiplier
 		await get_tree().create_timer(wait_time).timeout
 
+	all_kittens_spawned.emit()
 
 func stop() -> void:
 	running = false

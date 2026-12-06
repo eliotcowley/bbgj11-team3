@@ -51,6 +51,8 @@ var current_health: int
 var score: int = 0
 var streak: int = 0
 var game_over: bool = false
+var spawning_complete: bool = false
+var cats_in_air: int = 0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -62,6 +64,8 @@ func _ready() -> void:
 
 	var spawner = get_node_or_null(spawner_path)
 	if spawner != null:
+		if spawner.debug_mode:
+			spawner.spawn_count = spawner.debug_spawn_count
 		kittens_remaining = spawner.spawn_count
 		update_remaining_label()
 		update_caught_label()
@@ -69,6 +73,7 @@ func _ready() -> void:
 		spawner.kitten_missed.connect(_on_kitten_missed)
 		spawner.spawning_started.connect(_on_spawning_started)
 		spawner.difficulty_increased.connect(_on_difficulty_increased)
+		spawner.all_kittens_spawned.connect(_on_all_kittens_spawned)
 
 	var player = get_node_or_null(player_path)
 	if player != null:
@@ -101,10 +106,14 @@ func _process(delta: float) -> void:
 		get_tree().reload_current_scene()
 
 func flash_text(text: String, duration: float, font_size: int = 128) -> void:
+	if game_over:
+		return
 	game_state_label.add_theme_font_size_override("font_size", font_size)
 	game_state_label.text = text
 	game_state_label.visible = true
 	await get_tree().create_timer(duration).timeout
+	if game_over:
+		return
 	game_state_label.visible = false
 	game_state_label.remove_theme_font_size_override("font_size")
 
@@ -167,8 +176,30 @@ func end_game() -> void:
 	game_state_label.text = "GAME OVER\nScore: %d\nPress Enter" % score
 	game_state_label.visible = true
 
+func win_game() -> void:
+	if game_over:
+		return
+	game_over = true
+	GameState.clear_all_timers()
+	game_state_label.add_theme_font_size_override("font_size", 56)
+	game_state_label.offset_left = -260.0
+	game_state_label.offset_right = 260.0
+	game_state_label.offset_top = -100.0
+	game_state_label.offset_bottom = 100.0
+	game_state_label.text = "YOU WIN!\nCats: %d\nScore: %d\nPress Enter" % [kittens_caught, score]
+	game_state_label.visible = true
+
+func check_win_condition() -> void:
+	if spawning_complete and cats_in_air == 0 and not game_over:
+		win_game()
+
+func _on_all_kittens_spawned() -> void:
+	spawning_complete = true
+	check_win_condition()
+
 func _on_kitten_spawned() -> void:
 	kittens_remaining -= 1
+	cats_in_air += 1
 	update_remaining_label()
 
 func _on_spawning_started() -> void:
@@ -188,6 +219,7 @@ func _on_kitten_caught() -> void:
 	if game_over:
 		return
 	kittens_caught += 1
+	cats_in_air -= 1
 	streak += 1
 	var points := points_per_catch * get_multiplier()
 	var star_bonus := _star_bonus_time_left > 0.0
@@ -202,15 +234,18 @@ func _on_kitten_caught() -> void:
 	else:
 		show_score_popup("+%d" % points, true)
 	_catch_player.play()
+	check_win_condition()
 
 func _on_kitten_missed() -> void:
 	if game_over:
 		return
+	cats_in_air -= 1
 	streak = 0
 	update_streak_display()
 	score = max(score - miss_penalty, 0)
 	update_score_label()
 	show_score_popup("-%d" % miss_penalty, false)
+	check_win_condition()
 
 func update_remaining_label() -> void:
 	remaining_label.text = "Remaining: %d" % kittens_remaining

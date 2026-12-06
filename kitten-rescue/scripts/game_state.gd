@@ -76,3 +76,17 @@ func activate_extend_basket(duration: float = 30.0, scale: float = 2.0) -> void:
 
 func _on_extend_basket_timeout() -> void:
 	extend_basket_ended.emit()
+
+## Stop all active power-up timers and reset multipliers. Called when the game ends.
+func clear_all_timers() -> void:
+	if slow_time_timer.time_left > 0:
+		slow_time_timer.stop()
+		fall_speed_multiplier = 1.0
+		GameState.slow_time_ended.emit()
+	if spawn_rate_timer.time_left > 0:
+		spawn_rate_timer.stop()
+		spawn_rate_multiplier = 1.0
+		GameState.spawn_rate_boost_ended.emit()
+	if extend_basket_timer.time_left > 0:
+		extend_basket_timer.stop()
+		GameState.extend_basket_ended.emit()
