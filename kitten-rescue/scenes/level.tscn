@@ -47,9 +47,6 @@ centered = false
 
 [node name="KittenSpawner" parent="." unique_id=1229059093 instance=ExtResource("4_mx8sn")]
 building_path = NodePath("../Building")
-increase_spawns_chance = 0.01
-min_spawn_interval_reduction = 0.0189
-max_spawn_interval_reduction = 0.0444
 
 [node name="Building" parent="." unique_id=925925633 instance=ExtResource("1_2q6dc")]
 visible = false

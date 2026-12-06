@@ -6,6 +6,8 @@ signal slow_time_started(duration: float)
 signal slow_time_ended
 signal spawn_rate_boost_started(duration: float)
 signal spawn_rate_boost_ended
+signal extend_basket_started(duration: float)
+signal extend_basket_ended
 
 ## Slow-time power-up: how long it lasts (seconds).
 @export var slow_time_duration: float = 30.0
@@ -15,13 +17,19 @@ signal spawn_rate_boost_ended
 ## Increase-spawns power-up: how long it lasts (seconds).
 @export var spawn_rate_boost_duration: float = 30.0
 ## Increase-spawns power-up: multiplier for spawn intervals (0.5 = twice as fast).
-@export var spawn_rate_boost_multiplier: float = 0.5
+@export var spawn_rate_boost_multiplier: float = 0.33
+
+## Extend-basket power-up: how long it lasts (seconds).
+@export var extend_basket_duration: float = 30.0
+## Extend-basket power-up: scale multiplier for the basket width (2.0 = double width).
+@export var extend_basket_scale: float = 2.0
 
 var fall_speed_multiplier: float = 1.0
 var spawn_rate_multiplier: float = 1.0
 
 var slow_time_timer: Timer
 var spawn_rate_timer: Timer
+var extend_basket_timer: Timer
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -35,6 +43,11 @@ func _ready() -> void:
 	spawn_rate_timer.one_shot = true
 	spawn_rate_timer.timeout.connect(_on_spawn_rate_timeout)
 	add_child(spawn_rate_timer)
+
+	extend_basket_timer = Timer.new()
+	extend_basket_timer.one_shot = true
+	extend_basket_timer.timeout.connect(_on_extend_basket_timeout)
+	add_child(extend_basket_timer)
 
 ## Activate slow time. falling_object.gd reads fall_speed_multiplier every frame.
 func activate_slow_time(duration: float = 30.0, multiplier: float = 0.5) -> void:
@@ -55,3 +68,11 @@ func activate_spawn_rate_boost(duration: float = 30.0, multiplier: float = 0.5) 
 func _on_spawn_rate_timeout() -> void:
 	spawn_rate_multiplier = 1.0
 	spawn_rate_boost_ended.emit()
+
+## Activate extend-basket effect. player.gd reads the scale and scales the basket.
+func activate_extend_basket(duration: float = 30.0, scale: float = 2.0) -> void:
+	extend_basket_timer.start(duration)
+	extend_basket_started.emit(duration)
+
+func _on_extend_basket_timeout() -> void:
+	extend_basket_ended.emit()

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c3x8p7ram2j6c"]
+
+[ext_resource type="Script" uid="uid://b7k3oaa2c1x5y" path="res://scripts/falling_object.gd" id="1_heart"]
+[ext_resource type="Texture2D" uid="uid://brac2358v6a54" path="res://images/heart.png" id="2_sprite"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_heart"]
+radius = 21.0
+
+[node name="ExtraHeart" type="Area2D" unique_id=527285022 groups=["extra_hearts"]]
+script = ExtResource("1_heart")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1250979592]
+scale = Vector2(5, 5)
+texture = ExtResource("2_sprite")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1738193740]
+position = Vector2(0, -2)
+shape = SubResource("CircleShape2D_heart")

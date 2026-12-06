@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c3x8p7ram2j5b"]
+
+[ext_resource type="Script" uid="uid://b7k3oaa2c1x5y" path="res://scripts/falling_object.gd" id="1_powerup"]
+[ext_resource type="Texture2D" uid="uid://csarj2vj5fr7v" path="res://images/extend_basket_powerup.png" id="2_sprite"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_powerup"]
+radius = 31.016125
+
+[node name="ExtendBasketPowerup" type="Area2D" unique_id=648745235 groups=["extend_basket_powerups", "powerups"]]
+script = ExtResource("1_powerup")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=121361380]
+scale = Vector2(2, 2)
+texture = ExtResource("2_sprite")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1166818170]
+position = Vector2(1, 0)
+shape = SubResource("CircleShape2D_powerup")

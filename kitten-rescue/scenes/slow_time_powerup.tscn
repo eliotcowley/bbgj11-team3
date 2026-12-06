@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dvgmymd0k65kg" path="res://images/slow_time_powerup.png" id="2_sprite"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_powerup"]
-radius = 40.0
+radius = 43.011627
 
 [node name="SlowTimePowerup" type="Area2D" unique_id=1515050327 groups=["powerups", "slow_time_powerups"]]
 script = ExtResource("1_powerup")

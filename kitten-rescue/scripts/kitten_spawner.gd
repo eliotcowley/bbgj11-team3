@@ -10,6 +10,8 @@ signal difficulty_increased
 @export var debris_scene: PackedScene
 @export var slow_powerup_scene: PackedScene
 @export var increase_spawns_scene: PackedScene
+@export var extend_basket_scene: PackedScene
+@export var extra_heart_scene: PackedScene
 @export var spawn_count: int = 1000
 @export var building_path: NodePath = "../building"
 @export var initial_delay: float = 3.0
@@ -19,12 +21,16 @@ signal difficulty_increased
 @export var debris_spawn_chance: float = 0.0
 @export var slow_powerup_spawn_chance: float = 0.01
 @export var increase_spawns_chance: float = 0.05
+@export var extend_basket_chance: float = 0.01
+@export var extra_heart_chance: float = 0.05
 
 @export var difficulty_every_n_spawns: int = 10
 @export var min_spawn_interval_reduction: float = 0.00889
 @export var max_spawn_interval_reduction: float = 0.02778
-@export var debris_chance_increase: float = 0.00438
+@export var debris_chance_increase: float = 0.00393
 @export var max_debris_spawn_chance: float = 0.4
+## Initial debris chance set after the first difficulty bump (at 10 kittens).
+@export var debris_start_chance: float = 0.05
 @export var min_spawn_interval_limit: float = 0.2
 @export var max_spawn_interval_limit: float = 0.5
 
@@ -90,6 +96,12 @@ func _ready() -> void:
 		elif increase_spawns_scene != null and randf() < increase_spawns_chance:
 			spawned = increase_spawns_scene.instantiate() as Node2D
 			is_powerup = true
+		elif extend_basket_scene != null and randf() < extend_basket_chance:
+			spawned = extend_basket_scene.instantiate() as Node2D
+			is_powerup = true
+		elif extra_heart_scene != null and randf() < extra_heart_chance:
+			spawned = extra_heart_scene.instantiate() as Node2D
+			is_powerup = true
 		elif debris_scene != null and randf() < current_debris_spawn_chance:
 			spawned = debris_scene.instantiate() as Node2D
 			is_debris = true
@@ -119,7 +131,7 @@ func check_difficulty_increase() -> void:
 		current_min_spawn_interval = max(current_min_spawn_interval - min_spawn_interval_reduction, min_spawn_interval_limit)
 		current_max_spawn_interval = max(current_max_spawn_interval - max_spawn_interval_reduction, max_spawn_interval_limit)
 		if kitten_spawn_count == difficulty_every_n_spawns:
-			current_debris_spawn_chance = 0.01
+			current_debris_spawn_chance = debris_start_chance
 		else:
 			current_debris_spawn_chance = min(current_debris_spawn_chance + debris_chance_increase, max_debris_spawn_chance)
 		difficulty_increased.emit()

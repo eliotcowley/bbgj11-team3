@@ -47,11 +47,14 @@ func _ready() -> void:
 		player.kitten_caught.connect(_on_kitten_caught)
 		player.debris_hit.connect(take_damage)
 		player.powerup_caught.connect(_on_powerup_caught)
+		player.heart_caught.connect(_on_heart_caught)
 
 	GameState.slow_time_started.connect(_on_slow_time_started)
 	GameState.slow_time_ended.connect(_on_slow_time_ended)
 	GameState.spawn_rate_boost_started.connect(_on_spawn_rate_boost_started)
 	GameState.spawn_rate_boost_ended.connect(_on_spawn_rate_boost_ended)
+	GameState.extend_basket_started.connect(_on_extend_basket_started)
+	GameState.extend_basket_ended.connect(_on_extend_basket_ended)
 
 	# Show READY at game start, will stay until spawning begins
 	game_state_label.text = "READY"
@@ -65,11 +68,13 @@ func _process(_delta: float) -> void:
 		get_tree().paused = false
 		get_tree().reload_current_scene()
 
-func flash_text(text: String, duration: float) -> void:
+func flash_text(text: String, duration: float, font_size: int = 128) -> void:
+	game_state_label.add_theme_font_size_override("font_size", font_size)
 	game_state_label.text = text
 	game_state_label.visible = true
 	await get_tree().create_timer(duration).timeout
 	game_state_label.visible = false
+	game_state_label.remove_theme_font_size_override("font_size")
 
 func create_health_hearts() -> void:
 	if heart_texture == null or heart_empty_texture == null:
@@ -104,6 +109,10 @@ func take_damage(amount: int = 1) -> void:
 	update_health_display()
 	if current_health == 0:
 		end_game()
+
+func heal(amount: int = 1) -> void:
+	current_health = mini(current_health + amount, max_health)
+	update_health_display()
 
 func end_game() -> void:
 	if game_over:
@@ -144,10 +153,12 @@ func _on_kitten_caught() -> void:
 		return
 	kittens_caught += 1
 	streak += 1
-	score += points_per_catch * get_multiplier()
+	var points := points_per_catch * get_multiplier()
+	score += points
 	update_streak_display()
 	update_caught_label()
 	update_score_label()
+	show_score_popup("+%d" % points, true)
 
 func _on_kitten_missed() -> void:
 	if game_over:
@@ -156,7 +167,7 @@ func _on_kitten_missed() -> void:
 	update_streak_display()
 	score = max(score - miss_penalty, 0)
 	update_score_label()
-	take_damage()
+	show_score_popup("-%d" % miss_penalty, false)
 
 func update_remaining_label() -> void:
 	remaining_label.text = "Remaining: %d" % kittens_remaining
@@ -178,6 +189,41 @@ func get_multiplier() -> int:
 func _on_powerup_caught() -> void:
 	score += powerup_score_bonus
 	update_score_label()
+	show_score_popup("+%d" % powerup_score_bonus, true)
+
+func show_score_popup(text: String, is_positive: bool) -> void:
+	var canvas_layer := score_label.get_parent() as CanvasLayer
+	var popup := Label.new()
+	popup.text = text
+	popup.add_theme_font_override("font", score_label.get_theme_font("font"))
+	popup.add_theme_font_size_override("font_size", 28)
+	popup.add_theme_color_override("font_outline_color", Color(0, 0, 0, 1))
+	popup.add_theme_constant_override("outline_size", 3)
+	if is_positive:
+		popup.add_theme_color_override("font_color", Color(0.3, 1, 0.3, 1))
+	else:
+		popup.add_theme_color_override("font_color", Color(1, 0.3, 0.3, 1))
+	popup.horizontal_alignment = 1
+	var player = get_node_or_null(player_path)
+	if player != null:
+		popup.position = player.get_global_transform_with_canvas().origin
+		popup.position.y -= 40
+	else:
+		popup.position = score_label.position
+	popup.offset_top -= 10
+	canvas_layer.add_child(popup)
+	var tween := popup.create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(popup, "position:y", popup.position.y - 40, 0.8)
+	tween.tween_property(popup, "modulate:a", 0.0, 0.8)
+	tween.chain().tween_callback(popup.queue_free)
+
+func _on_heart_caught() -> void:
+	if current_health < max_health:
+		heal(1)
+		flash_text("+1 HEART!", 1.0, 96)
+	else:
+		flash_text("MAX\nHEALTH!", 1.0, 96)
 
 func _on_slow_time_started(_duration: float) -> void:
 	game_state_label.add_theme_color_override("font_color", Color(0.3, 0.6, 1, 1))
@@ -189,8 +235,15 @@ func _on_slow_time_ended() -> void:
 
 func _on_spawn_rate_boost_started(_duration: float) -> void:
 	game_state_label.add_theme_color_override("font_color", Color(1, 0.8, 0.2, 1))
-	flash_text("SPAWN\nBOOST!", 1.5)
+	flash_text("SPAWN\nBOOST!", 1.5, 96)
 
 func _on_spawn_rate_boost_ended() -> void:
 	game_state_label.add_theme_color_override("font_color", Color(1, 1, 1, 1))
-	flash_text("NORMAL\nSPAWN", 1.0)
+	flash_text("NORMAL\nSPAWN", 1.0, 96)
+
+func _on_extend_basket_started(_duration: float) -> void:
+	game_state_label.add_theme_color_override("font_color", Color(0.2, 1, 0.4, 1))
+	flash_text("WIDE!", 1.5)
+
+func _on_extend_basket_ended() -> void:
+	game_state_label.add_theme_color_override("font_color", Color(1, 1, 1, 1))
