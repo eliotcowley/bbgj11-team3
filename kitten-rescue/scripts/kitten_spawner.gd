@@ -8,21 +8,23 @@ signal difficulty_increased
 
 @export var cat_scene: PackedScene
 @export var debris_scene: PackedScene
+@export var slow_powerup_scene: PackedScene
 @export var spawn_count: int = 1000
 @export var building_path: NodePath = "../building"
 @export var initial_delay: float = 3.0
-@export var min_spawn_interval: float = 2.0
-@export var max_spawn_interval: float = 5.0
+@export var min_spawn_interval: float = 1.0
+@export var max_spawn_interval: float = 3.0
 @export var spawn_height_percent: float = 0.5
 @export var debris_spawn_chance: float = 0.0
+@export var slow_powerup_spawn_chance: float = 0.01
 
 @export var difficulty_every_n_spawns: int = 10
-@export var min_spawn_interval_reduction: float = 0.0189
-@export var max_spawn_interval_reduction: float = 0.0444
+@export var min_spawn_interval_reduction: float = 0.00889
+@export var max_spawn_interval_reduction: float = 0.02778
 @export var debris_chance_increase: float = 0.00438
 @export var max_debris_spawn_chance: float = 0.4
-@export var min_spawn_interval_limit: float = 0.3
-@export var max_spawn_interval_limit: float = 1.0
+@export var min_spawn_interval_limit: float = 0.2
+@export var max_spawn_interval_limit: float = 0.5
 
 var current_min_spawn_interval: float
 var current_max_spawn_interval: float
@@ -78,8 +80,12 @@ func _ready() -> void:
 
 		var spawned: Node2D
 		var is_debris := false
+		var is_powerup := false
 
-		if debris_scene != null and randf() < current_debris_spawn_chance:
+		if slow_powerup_scene != null and randf() < slow_powerup_spawn_chance:
+			spawned = slow_powerup_scene.instantiate() as Node2D
+			is_powerup = true
+		elif debris_scene != null and randf() < current_debris_spawn_chance:
 			spawned = debris_scene.instantiate() as Node2D
 			is_debris = true
 		else:

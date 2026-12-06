@@ -44,6 +44,10 @@ func _ready() -> void:
 	if player != null:
 		player.kitten_caught.connect(_on_kitten_caught)
 		player.debris_hit.connect(take_damage)
+		player.powerup_caught.connect(_on_powerup_caught)
+
+	GameState.slow_time_started.connect(_on_slow_time_started)
+	GameState.slow_time_ended.connect(_on_slow_time_ended)
 
 	# Show READY at game start, will stay until spawning begins
 	game_state_label.text = "READY"
@@ -166,3 +170,15 @@ func update_streak_display() -> void:
 
 func get_multiplier() -> int:
 	return mini(1 + streak / streak_step, max_multiplier)
+
+func _on_powerup_caught() -> void:
+	score += 50
+	update_score_label()
+
+func _on_slow_time_started(_duration: float) -> void:
+	game_state_label.add_theme_color_override("font_color", Color(0.3, 0.6, 1, 1))
+	flash_text("SLOW\nTIME!", 1.5)
+
+func _on_slow_time_ended() -> void:
+	game_state_label.add_theme_color_override("font_color", Color(1, 1, 1, 1))
+	flash_text("SPEED\nUP!", 1.0)

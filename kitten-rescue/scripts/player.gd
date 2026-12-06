@@ -4,6 +4,7 @@ extends Area2D
 
 signal kitten_caught
 signal debris_hit
+signal powerup_caught
 
 @export var speed: float = 500.0
 ## Distance kept between the player's center and each screen edge.
@@ -34,6 +35,10 @@ func _on_area_entered(area: Area2D) -> void:
 		area.queue_free()
 		_flash()
 		debris_hit.emit()
+	elif area.is_in_group("powerups"):
+		area.queue_free()
+		GameState.activate_slow_time(30.0, 0.5)
+		powerup_caught.emit()
 	elif area.is_in_group("kittens"):
 		# Kittens with a catch() play their caught animation on the blanket, then remove themselves.
 		_last_catch_x = to_local(area.global_position).x
