@@ -23,6 +23,10 @@ signal difficulty_increased
 @export var increase_spawns_chance: float = 0.05
 @export var extend_basket_chance: float = 0.01
 @export var extra_heart_chance: float = 0.05
+## Cat types are introduced gradually: unlock_animations[i] can appear once more than
+## unlock_after[i] kittens have spawned. Default: kittens 1-10 fall_1 only, 11-20 add fall_2, 21+ add fall_3.
+@export var unlock_animations: Array[StringName] = [&"fall_1", &"fall_2", &"fall_3"]
+@export var unlock_after: Array[int] = [0, 10, 20]
 
 @export var difficulty_every_n_spawns: int = 10
 @export var min_spawn_interval_reduction: float = 0.00889
@@ -110,6 +114,13 @@ func _ready() -> void:
 			spawned.add_to_group("kittens")
 			spawned.landed.connect(kitten_missed.emit)
 			kitten_spawn_count += 1
+			if "fall_animations" in spawned:
+				var unlocked: Array[StringName] = []
+				for a in unlock_animations.size():
+					if a >= unlock_after.size() or kitten_spawn_count > unlock_after[a]:
+						unlocked.append(unlock_animations[a])
+				if not unlocked.is_empty():
+					spawned.fall_animations = unlocked
 			kitten_spawned.emit()
 			check_difficulty_increase()
 

@@ -1,17 +1,56 @@
 [gd_scene format=3 uid="uid://oii2hlfadgy1"]
 
-[ext_resource type="Texture2D" uid="uid://c207lars1j8wk" path="res://images/square.png" id="1_wkiee"]
 [ext_resource type="Script" uid="uid://b7k3n9a2c1x5y" path="res://scripts/falling_object.gd" id="1_debris"]
+[ext_resource type="Texture2D" path="res://images/racoon.png" id="2_racoon"]
+
+[sub_resource type="AtlasTexture" id="Atlas_racoon_0"]
+atlas = ExtResource("2_racoon")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_racoon_1"]
+atlas = ExtResource("2_racoon")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_racoon_2"]
+atlas = ExtResource("2_racoon")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_racoon_3"]
+atlas = ExtResource("2_racoon")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_racoon"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_racoon_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_racoon_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_racoon_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_racoon_3")
+}],
+"loop": true,
+"name": &"fall",
+"speed": 4.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_s4vdx"]
-radius = 14.0
+radius = 30.0
 
 [node name="Debris" type="Area2D" unique_id=596402756 groups=["debris"]]
 script = ExtResource("1_debris")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=298329330]
-modulate = Color(0.99999994, 0.15415737, 0.24733198, 1)
-texture = ExtResource("1_wkiee")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=298329330]
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_racoon")
+animation = &"fall"
+autoplay = "fall"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1263483954]
+position = Vector2(0, 10)
 shape = SubResource("CircleShape2D_s4vdx")

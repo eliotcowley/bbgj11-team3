@@ -6,8 +6,18 @@
 [ext_resource type="PackedScene" uid="uid://b46wv3l5hq7qy" path="res://scenes/ground.tscn" id="3_w8frs"]
 [ext_resource type="PackedScene" uid="uid://235mfo16p4jl" path="res://scenes/kitten_spawner.tscn" id="4_mx8sn"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="5_player"]
-[ext_resource type="Texture2D" uid="uid://b8u33xbns7y0n" path="res://images/buildings/building3.png" id="6_bgimg"]
+[ext_resource type="Texture2D" uid="uid://cvflm8fkqtivb" path="res://images/buildings/building4.png" id="6_bgimg"]
 [ext_resource type="Script" uid="uid://b84585v5e8a0j" path="res://scripts/background_audio.gd" id="8_b121j"]
+
+[sub_resource type="Gradient" id="Gradient_b121j"]
+offsets = PackedFloat32Array(0, 0.24940617, 0.5700713, 0.8147268)
+colors = PackedColorArray(0.120477736, 0.14311394, 0.19970445, 1, 0.10815434, 0.1285359, 0.24674894, 1, 0.141738, 0.16585389, 0.31198484, 1, 0.17504224, 0.20316249, 0.3727322, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_olg7q"]
+gradient = SubResource("Gradient_b121j")
+width = 1
+height = 192
+fill_to = Vector2(0, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bg0"]
 atlas = ExtResource("6_bgimg")
@@ -39,6 +49,11 @@ offset_bottom = 1200.0
 mouse_filter = 2
 color = Color(0.30980393, 0.35686275, 0.24705882, 1)
 
+[node name="SkyGradient" type="Sprite2D" parent="." unique_id=58462357]
+scale = Vector2(540, 5)
+texture = SubResource("GradientTexture2D_olg7q")
+centered = false
+
 [node name="BackgroundImage" type="AnimatedSprite2D" parent="." unique_id=1620393118]
 scale = Vector2(5, 5)
 sprite_frames = SubResource("SpriteFrames_bg")
@@ -50,6 +65,8 @@ catch_sound = ExtResource("3_klq6b")
 
 [node name="KittenSpawner" parent="." unique_id=1229059093 instance=ExtResource("4_mx8sn")]
 building_path = NodePath("../Building")
+unlock_animations = null
+unlock_after = null
 
 [node name="Building" parent="." unique_id=925925633 instance=ExtResource("1_2q6dc")]
 visible = false
@@ -74,8 +91,8 @@ spread = 15.0
 gravity = Vector2(0, 0)
 initial_velocity_min = 45.0
 initial_velocity_max = 90.0
-scale_amount_min = 3.0
-scale_amount_max = 6.0
+scale_amount_min = 2.0
+scale_amount_max = 9.0
 
 [node name="BackgroundAudio" type="Node" parent="." unique_id=1517772040]
 script = ExtResource("8_b121j")
