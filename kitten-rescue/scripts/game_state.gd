@@ -20,7 +20,7 @@ signal extend_basket_ended
 @export var spawn_rate_boost_multiplier: float = 0.33
 
 ## Extend-basket power-up: how long it lasts (seconds).
-@export var extend_basket_duration: float = 30.0
+@export var extend_basket_duration: float = 15.0
 ## Extend-basket power-up: scale multiplier for the basket width (2.0 = double width).
 @export var extend_basket_scale: float = 2.0
 

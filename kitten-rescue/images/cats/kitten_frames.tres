@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://dtvflmhvrtnga" path="res://images/cats/cat_fall_2.png" id="2_fall_2"]
 [ext_resource type="Texture2D" uid="uid://dy4f3j4auvgom" path="res://images/cats/cat_fall_3.png" id="3_fall_3"]
 [ext_resource type="Texture2D" uid="uid://fy7im5y3y37x" path="res://images/cats/cat_caught2.png" id="4_caught"]
+[ext_resource type="Texture2D" path="res://images/cats/cat_missed.png" id="5_missed"]
+[ext_resource type="Texture2D" path="res://images/cats/cat_run.png" id="6_run"]
 
 [sub_resource type="AtlasTexture" id="Atlas_caught_0"]
 atlas = ExtResource("4_caught")
@@ -69,6 +71,62 @@ region = Rect2(64, 0, 32, 32)
 atlas = ExtResource("3_fall_3")
 region = Rect2(96, 0, 32, 32)
 
+[sub_resource type="AtlasTexture" id="Atlas_missed_0"]
+atlas = ExtResource("5_missed")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_missed_1"]
+atlas = ExtResource("5_missed")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_missed_2"]
+atlas = ExtResource("5_missed")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_missed_3"]
+atlas = ExtResource("5_missed")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_missed_4"]
+atlas = ExtResource("5_missed")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_missed_5"]
+atlas = ExtResource("5_missed")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_missed_6"]
+atlas = ExtResource("5_missed")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_missed_7"]
+atlas = ExtResource("5_missed")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_0"]
+atlas = ExtResource("6_run")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_1"]
+atlas = ExtResource("6_run")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_2"]
+atlas = ExtResource("6_run")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_3"]
+atlas = ExtResource("6_run")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_4"]
+atlas = ExtResource("6_run")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_5"]
+atlas = ExtResource("6_run")
+region = Rect2(160, 0, 32, 32)
+
 [resource]
 animations = [{
 "frames": [{
@@ -84,7 +142,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("Atlas_caught_3")
 }],
-"loop": 1,
+"loop": true,
 "name": &"caught",
 "speed": 4.0
 }, {
@@ -101,7 +159,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("Atlas_fall_1_3")
 }],
-"loop": 1,
+"loop": true,
 "name": &"fall_1",
 "speed": 4.0
 }, {
@@ -118,7 +176,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("Atlas_fall_2_3")
 }],
-"loop": 1,
+"loop": true,
 "name": &"fall_2",
 "speed": 4.0
 }, {
@@ -135,7 +193,59 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("Atlas_fall_3_3")
 }],
-"loop": 1,
+"loop": true,
 "name": &"fall_3",
 "speed": 4.0
+}, {
+"frames": [{
+"duration": 1.2,
+"texture": SubResource("Atlas_missed_0")
+}, {
+"duration": 1.2,
+"texture": SubResource("Atlas_missed_1")
+}, {
+"duration": 1.2,
+"texture": SubResource("Atlas_missed_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_missed_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_missed_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_missed_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_missed_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_missed_7")
+}],
+"loop": false,
+"name": &"missed",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_run_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_run_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_run_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_run_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_run_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_run_5")
+}],
+"loop": true,
+"name": &"run",
+"speed": 10.0
 }]

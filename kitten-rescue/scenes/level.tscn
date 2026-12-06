@@ -2,10 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://dfjv61gj41o3q" path="res://scenes/building.tscn" id="1_2q6dc"]
 [ext_resource type="PackedScene" uid="uid://d17k2rcn34u50" path="res://scenes/game_controller.tscn" id="1_mx8sn"]
+[ext_resource type="AudioStream" uid="uid://blh17tr7wbmx5" path="res://sounds/mixkit-unlock-game-notification-253.wav" id="3_klq6b"]
 [ext_resource type="PackedScene" uid="uid://b46wv3l5hq7qy" path="res://scenes/ground.tscn" id="3_w8frs"]
 [ext_resource type="PackedScene" uid="uid://235mfo16p4jl" path="res://scenes/kitten_spawner.tscn" id="4_mx8sn"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="5_player"]
-[ext_resource type="Texture2D" path="res://images/buildings/building3.png" id="6_bgimg"]
+[ext_resource type="Texture2D" uid="uid://b8u33xbns7y0n" path="res://images/buildings/building3.png" id="6_bgimg"]
+[ext_resource type="Script" uid="uid://b84585v5e8a0j" path="res://scripts/background_audio.gd" id="8_b121j"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bg0"]
 atlas = ExtResource("6_bgimg")
@@ -24,7 +26,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_bg1")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 2.0
 }]
@@ -44,6 +46,7 @@ autoplay = "default"
 centered = false
 
 [node name="GameController" parent="." unique_id=1395448737 instance=ExtResource("1_mx8sn")]
+catch_sound = ExtResource("3_klq6b")
 
 [node name="KittenSpawner" parent="." unique_id=1229059093 instance=ExtResource("4_mx8sn")]
 building_path = NodePath("../Building")
@@ -73,3 +76,6 @@ initial_velocity_min = 45.0
 initial_velocity_max = 90.0
 scale_amount_min = 3.0
 scale_amount_max = 6.0
+
+[node name="BackgroundAudio" type="Node" parent="." unique_id=1517772040]
+script = ExtResource("8_b121j")

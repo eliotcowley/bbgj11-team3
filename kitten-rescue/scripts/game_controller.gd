@@ -19,6 +19,31 @@ extends Node2D
 @export var max_multiplier: int = 2
 ## Points awarded when any power-up is caught.
 @export var powerup_score_bonus: int = 50
+## Catching the star (spawn boost) multiplies points per kitten by this for star_bonus_duration seconds.
+@export var star_points_multiplier: int = 10
+@export var star_bonus_duration: float = 5.0
+## Colour of the score text and +points popups while the star bonus is on (gold, like the star).
+@export var star_bonus_color: Color = Color(1, 0.82, 0.1, 1)
+
+@export_group("Sounds")
+## Played on every caught kitten. Empty = res://sounds/mixkit-unlock-game-notification-253.wav
+@export var catch_sound: AudioStream
+## Played for every power-up (star, stopwatch, wide basket) and the extra heart.
+## Empty = res://sounds/mixkit-winning-a-coin-video-game-2069.wav
+@export var powerup_sound: AudioStream
+## Played when debris hits the net. Empty = res://sounds/mixkit-martial-arts-punch-2052.wav
+@export var debris_sound: AudioStream
+## Per-sound volumes, set so the three files sound about even
+## (coin is recorded ~10 dB and punch ~6 dB louder than unlock).
+@export_range(-40.0, 6.0) var catch_volume_db: float = -6.0
+@export_range(-40.0, 6.0) var powerup_volume_db: float = -20.0
+@export_range(-40.0, 6.0) var debris_volume_db: float = -12.0
+@export_group("")
+
+var _catch_player: AudioStreamPlayer
+var _powerup_player: AudioStreamPlayer
+var _debris_player: AudioStreamPlayer
+var _star_bonus_time_left: float = 0.0  # seconds of x10 points left after catching the star
 
 var kittens_remaining: int = 0
 var kittens_caught: int = 0
@@ -31,6 +56,9 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	current_health = max_health
 	create_health_hearts()
+	_catch_player = _make_sound_player(catch_sound, "res://sounds/mixkit-unlock-game-notification-253.wav", catch_volume_db)
+	_powerup_player = _make_sound_player(powerup_sound, "res://sounds/mixkit-winning-a-coin-video-game-2069.wav", powerup_volume_db)
+	_debris_player = _make_sound_player(debris_sound, "res://sounds/mixkit-martial-arts-punch-2052.wav", debris_volume_db)
 
 	var spawner = get_node_or_null(spawner_path)
 	if spawner != null:
@@ -45,7 +73,7 @@ func _ready() -> void:
 	var player = get_node_or_null(player_path)
 	if player != null:
 		player.kitten_caught.connect(_on_kitten_caught)
-		player.debris_hit.connect(take_damage)
+		player.debris_hit.connect(_on_debris_hit)
 		player.powerup_caught.connect(_on_powerup_caught)
 		player.heart_caught.connect(_on_heart_caught)
 
@@ -61,7 +89,11 @@ func _ready() -> void:
 	game_state_label.visible = true
 	update_score_label()
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if _star_bonus_time_left > 0.0:
+		_star_bonus_time_left = maxf(_star_bonus_time_left - delta, 0.0)
+		if _star_bonus_time_left == 0.0:
+			score_label.add_theme_color_override("font_color", Color(1, 1, 1, 1))
 	if Input.is_action_just_pressed("ui_cancel"):
 		get_tree().quit()
 	if game_over and Input.is_action_just_pressed("ui_accept"):
@@ -101,6 +133,10 @@ func update_health_display() -> void:
 			heart.texture = heart_texture
 		else:
 			heart.texture = heart_empty_texture
+
+func _on_debris_hit() -> void:
+	_debris_player.play()
+	take_damage()
 
 func take_damage(amount: int = 1) -> void:
 	current_health -= amount
@@ -154,11 +190,18 @@ func _on_kitten_caught() -> void:
 	kittens_caught += 1
 	streak += 1
 	var points := points_per_catch * get_multiplier()
+	var star_bonus := _star_bonus_time_left > 0.0
+	if star_bonus:
+		points *= star_points_multiplier
 	score += points
 	update_streak_display()
 	update_caught_label()
 	update_score_label()
-	show_score_popup("+%d" % points, true)
+	if star_bonus:
+		show_score_popup("+%d x%d" % [points, star_points_multiplier], true, star_bonus_color, 40)
+	else:
+		show_score_popup("+%d" % points, true)
+	_catch_player.play()
 
 func _on_kitten_missed() -> void:
 	if game_over:
@@ -191,15 +234,18 @@ func _on_powerup_caught() -> void:
 	update_score_label()
 	show_score_popup("+%d" % powerup_score_bonus, true)
 
-func show_score_popup(text: String, is_positive: bool) -> void:
+## color: leave transparent (alpha 0) for the normal green/red. font_size: popup text size.
+func show_score_popup(text: String, is_positive: bool, color: Color = Color(0, 0, 0, 0), font_size: int = 28) -> void:
 	var canvas_layer := score_label.get_parent() as CanvasLayer
 	var popup := Label.new()
 	popup.text = text
 	popup.add_theme_font_override("font", score_label.get_theme_font("font"))
-	popup.add_theme_font_size_override("font_size", 28)
+	popup.add_theme_font_size_override("font_size", font_size)
 	popup.add_theme_color_override("font_outline_color", Color(0, 0, 0, 1))
 	popup.add_theme_constant_override("outline_size", 3)
-	if is_positive:
+	if color.a > 0.0:
+		popup.add_theme_color_override("font_color", color)
+	elif is_positive:
 		popup.add_theme_color_override("font_color", Color(0.3, 1, 0.3, 1))
 	else:
 		popup.add_theme_color_override("font_color", Color(1, 0.3, 0.3, 1))
@@ -212,6 +258,9 @@ func show_score_popup(text: String, is_positive: bool) -> void:
 		popup.position = score_label.position
 	popup.offset_top -= 10
 	canvas_layer.add_child(popup)
+	# Keep wide popups (e.g. "+100 x10") inside the screen.
+	var max_x := get_viewport_rect().size.x - popup.get_combined_minimum_size().x - 8.0
+	popup.position.x = clampf(popup.position.x, 8.0, maxf(max_x, 8.0))
 	var tween := popup.create_tween()
 	tween.set_parallel(true)
 	tween.tween_property(popup, "position:y", popup.position.y - 40, 0.8)
@@ -219,6 +268,7 @@ func show_score_popup(text: String, is_positive: bool) -> void:
 	tween.chain().tween_callback(popup.queue_free)
 
 func _on_heart_caught() -> void:
+	_powerup_player.play()
 	if current_health < max_health:
 		heal(1)
 		flash_text("+1 HEART!", 1.0, 96)
@@ -226,6 +276,7 @@ func _on_heart_caught() -> void:
 		flash_text("MAX\nHEALTH!", 1.0, 96)
 
 func _on_slow_time_started(_duration: float) -> void:
+	_powerup_player.play()
 	game_state_label.add_theme_color_override("font_color", Color(0.3, 0.6, 1, 1))
 	flash_text("SLOW\nTIME!", 1.5)
 
@@ -234,16 +285,32 @@ func _on_slow_time_ended() -> void:
 	flash_text("SPEED\nUP!", 1.0)
 
 func _on_spawn_rate_boost_started(_duration: float) -> void:
-	game_state_label.add_theme_color_override("font_color", Color(1, 0.8, 0.2, 1))
-	flash_text("SPAWN\nBOOST!", 1.5, 96)
+	_powerup_player.play()
+	_star_bonus_time_left = star_bonus_duration
+	score_label.add_theme_color_override("font_color", star_bonus_color)
+	game_state_label.add_theme_color_override("font_color", star_bonus_color)
+	flash_text("x%d\nSCORE!" % star_points_multiplier, 1.5, 96)
 
 func _on_spawn_rate_boost_ended() -> void:
 	game_state_label.add_theme_color_override("font_color", Color(1, 1, 1, 1))
 	flash_text("NORMAL\nSPAWN", 1.0, 96)
 
 func _on_extend_basket_started(_duration: float) -> void:
+	_powerup_player.play()
 	game_state_label.add_theme_color_override("font_color", Color(0.2, 1, 0.4, 1))
 	flash_text("WIDE!", 1.5)
 
 func _on_extend_basket_ended() -> void:
 	game_state_label.add_theme_color_override("font_color", Color(1, 1, 1, 1))
+
+## Creates an AudioStreamPlayer child. Several copies of the sound can overlap
+## (max_polyphony), so quick catches don't cut each other off.
+func _make_sound_player(stream: AudioStream, fallback_path: String, volume_db: float) -> AudioStreamPlayer:
+	var player := AudioStreamPlayer.new()
+	if stream == null:
+		stream = load(fallback_path) as AudioStream
+	player.stream = stream
+	player.volume_db = volume_db
+	player.max_polyphony = 4
+	add_child(player)
+	return player
