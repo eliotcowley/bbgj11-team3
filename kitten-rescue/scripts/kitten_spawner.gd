@@ -20,15 +20,17 @@ signal difficulty_increased
 @export var spawn_height_percent: float = 0.5
 @export var debris_spawn_chance: float = 0.0
 @export var slow_powerup_spawn_chance: float = 0.01
-@export var increase_spawns_chance: float = 0.01
+@export var increase_spawns_chance: float = 0.05
 @export var extend_basket_chance: float = 0.01
 @export var extra_heart_chance: float = 0.05
 
 @export var difficulty_every_n_spawns: int = 10
 @export var min_spawn_interval_reduction: float = 0.00889
 @export var max_spawn_interval_reduction: float = 0.02778
-@export var debris_chance_increase: float = 0.00438
+@export var debris_chance_increase: float = 0.00393
 @export var max_debris_spawn_chance: float = 0.4
+## Initial debris chance set after the first difficulty bump (at 10 kittens).
+@export var debris_start_chance: float = 0.05
 @export var min_spawn_interval_limit: float = 0.2
 @export var max_spawn_interval_limit: float = 0.5
 
@@ -129,7 +131,7 @@ func check_difficulty_increase() -> void:
 		current_min_spawn_interval = max(current_min_spawn_interval - min_spawn_interval_reduction, min_spawn_interval_limit)
 		current_max_spawn_interval = max(current_max_spawn_interval - max_spawn_interval_reduction, max_spawn_interval_limit)
 		if kitten_spawn_count == difficulty_every_n_spawns:
-			current_debris_spawn_chance = 0.01
+			current_debris_spawn_chance = debris_start_chance
 		else:
 			current_debris_spawn_chance = min(current_debris_spawn_chance + debris_chance_increase, max_debris_spawn_chance)
 		difficulty_increased.emit()

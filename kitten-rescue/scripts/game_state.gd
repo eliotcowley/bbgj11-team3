@@ -17,7 +17,7 @@ signal extend_basket_ended
 ## Increase-spawns power-up: how long it lasts (seconds).
 @export var spawn_rate_boost_duration: float = 30.0
 ## Increase-spawns power-up: multiplier for spawn intervals (0.5 = twice as fast).
-@export var spawn_rate_boost_multiplier: float = 0.5
+@export var spawn_rate_boost_multiplier: float = 0.33
 
 ## Extend-basket power-up: how long it lasts (seconds).
 @export var extend_basket_duration: float = 30.0
